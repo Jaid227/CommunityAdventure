@@ -1,0 +1,2107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aventura en Mi Colonia | Juego Comunitario de Exploración Real</title>
+  <style>
+    /* ==========================================================================
+       ESTILOS GENERALES Y VARIABLES DE TEMA (MODO CLARO Y MODO NOCTURNO)
+       ========================================================================== */
+    :root {
+      --bg-main: #f4f7fb;
+      --bg-card: #ffffff;
+      --bg-soft: #eef3fa;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --primary: #ff6b35;
+      --primary-hover: #e85a26;
+      --secondary: #00a896;
+      --accent: #f7b801;
+      --purple: #7209b7;
+      --success: #16a34a;
+      --whatsapp: #25d366;
+      --border: #dbe4f0;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --radius: 18px;
+    }
+
+    body.dark-mode {
+      --bg-main: #0f172a;
+      --bg-card: #1e293b;
+      --bg-soft: #283548;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --primary: #ff7b47;
+      --primary-hover: #ff6224;
+      --secondary: #14b8a6;
+      --accent: #facc15;
+      --purple: #a855f7;
+      --success: #22c55e;
+      --border: #334155;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.6;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ==========================================================================
+       MINI MENÚ FLOTANTE EN LA ESQUINA SUPERIOR IZQUIERDA
+       ========================================================================== */
+    .floating-menu-wrapper {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 999;
+    }
+
+    .mini-menu-trigger {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      background: linear-gradient(135deg, var(--primary), var(--purple));
+      color: #ffffff;
+      font-size: 1.35rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+      transition: transform 0.15s ease;
+    }
+
+    .mini-menu-trigger:hover {
+      transform: scale(1.06);
+    }
+
+    .mini-menu-dropdown {
+      position: absolute;
+      top: 54px;
+      left: 0;
+      width: 265px;
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 0.9rem;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+      display: none;
+      flex-direction: column;
+      gap: 0.5rem;
+      animation: fadeInMenu 0.18s ease;
+    }
+
+    .mini-menu-dropdown.open {
+      display: flex;
+    }
+
+    @keyframes fadeInMenu {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .mini-menu-header {
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 0.2rem;
+    }
+
+    .mini-menu-header strong {
+      display: block;
+      font-size: 0.98rem;
+      color: var(--primary);
+    }
+
+    .mini-menu-header span {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .menu-item-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.6rem 0.8rem;
+      border-radius: 11px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .menu-item-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* ==========================================================================
+       BANNER DE SEGURIDAD PARA MENORES
+       ========================================================================== */
+    .safety-banner {
+      background-color: #fef3c7;
+      color: #78350f;
+      border-bottom: 2px solid #f59e0b;
+      padding: 0.65rem 1rem 0.65rem 4.2rem;
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    body.dark-mode .safety-banner {
+      background-color: #451a03;
+      color: #fde68a;
+      border-bottom-color: #d97706;
+    }
+
+    .safety-banner.visible {
+      display: block;
+    }
+
+    /* ==========================================================================
+       CONTENEDOR PRINCIPAL
+       ========================================================================== */
+    main {
+      max-width: 1080px;
+      width: 100%;
+      margin: 1.2rem auto;
+      padding: 0 1rem;
+      flex: 1;
+    }
+
+    .top-spacer {
+      padding-top: 2.6rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.4rem;
+    }
+
+    /* ==========================================================================
+       PANTALLA DE BIENVENIDA Y REGISTRO LOCAL
+       ========================================================================== */
+    .welcome-hero {
+      text-align: center;
+      padding: 0.5rem 0.5rem 1.2rem;
+    }
+
+    .welcome-hero h1 {
+      font-size: 1.75rem;
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .privacy-box {
+      background: var(--bg-soft);
+      border-left: 5px solid var(--secondary);
+      padding: 1rem 1.2rem;
+      border-radius: 12px;
+      margin: 1rem 0 1.4rem;
+      font-size: 0.9rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-group label {
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.72rem 0.9rem;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--bg-main);
+      color: var(--text-main);
+      font-size: 0.95rem;
+      transition: border-color 0.2s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.3rem;
+      border-radius: 14px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s, opacity 0.2s, background 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary { background: var(--secondary); color: #fff; }
+    .btn-purple { background: var(--purple); color: #fff; }
+    .btn-whatsapp { background: var(--whatsapp); color: #064e3b; }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--border);
+      color: var(--text-main);
+    }
+
+    /* ==========================================================================
+       PANEL DEL EXPLORADOR (BARRA DE PROGRESO Y ESTADÍSTICAS)
+       ========================================================================== */
+    .dashboard-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .explorer-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .avatar-circle {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--primary));
+      color: #fff;
+      font-size: 1.55rem;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(255, 107, 53, 0.35);
+    }
+
+    .progress-wrapper {
+      margin: 0.7rem 0;
+    }
+
+    .progress-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .progress-bar {
+      height: 15px;
+      background: var(--bg-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--secondary), var(--accent), var(--primary));
+      width: 0%;
+      transition: width 0.5s ease;
+    }
+
+    .stats-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 0.85rem;
+    }
+
+    .pill {
+      background: var(--bg-soft);
+      padding: 0.4rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+    }
+
+    /* ==========================================================================
+       NAVEGACIÓN DE MUNDOS / NIVELES PRINCIPALES
+       ========================================================================== */
+    .tabs-nav {
+      display: flex;
+      gap: 0.6rem;
+      overflow-x: auto;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .tab-btn {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      color: var(--text-main);
+      padding: 0.68rem 1.05rem;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+    }
+
+    .tab-btn.completed-world {
+      border-color: var(--success);
+    }
+
+    /* ==========================================================================
+       TARJETA DE DESBLOQUEO DE PREMIO / LUGAR COMUNITARIO POR NIVEL
+       ========================================================================== */
+    .venue-unlock-card {
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      margin-bottom: 1.3rem;
+      transition: all 0.3s ease;
+    }
+
+    .venue-locked {
+      background: var(--bg-soft);
+      border: 2px dashed var(--border);
+      color: var(--text-muted);
+    }
+
+    .venue-unlocked {
+      background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+      border: 2px solid var(--success);
+      color: #064e3b;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.16);
+    }
+
+    body.dark-mode .venue-unlocked {
+      background: linear-gradient(135deg, #064e3b, #065f46);
+      color: #ecfdf5;
+    }
+
+    .venue-details-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.75rem;
+      margin: 0.8rem 0;
+      background: rgba(255, 255, 255, 0.55);
+      padding: 0.85rem;
+      border-radius: 12px;
+    }
+
+    body.dark-mode .venue-details-grid {
+      background: rgba(0, 0, 0, 0.25);
+    }
+
+    /* ==========================================================================
+       TARJETAS DE SUB-NIVELES / RETOS
+       ========================================================================== */
+    .world-banner {
+      background: linear-gradient(135deg, var(--bg-soft), var(--bg-card));
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .world-banner h3 {
+      font-size: 1.3rem;
+      color: var(--primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .challenges-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.2rem;
+    }
+
+    .challenge-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.3rem;
+      box-shadow: var(--shadow);
+      position: relative;
+      transition: border-color 0.25s;
+    }
+
+    .challenge-card.done {
+      border-color: var(--success);
+    }
+
+    .challenge-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .challenge-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .badge-type {
+      font-size: 0.74rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .badge-real { background: #dbeafe; color: #1e40af; }
+    .badge-clave { background: #fae8ff; color: #86198f; }
+    .badge-saber { background: #dcfce7; color: #166534; }
+    .badge-crea { background: #fef3c7; color: #92400e; }
+
+    body.dark-mode .badge-real { background: #1e3a8a; color: #bfdbfe; }
+    body.dark-mode .badge-clave { background: #581c87; color: #f5d0fe; }
+    body.dark-mode .badge-saber { background: #14532d; color: #bbf7d0; }
+    body.dark-mode .badge-crea { background: #78350f; color: #fde68a; }
+
+    .place-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--bg-soft);
+      padding: 0.38rem 0.75rem;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin: 0.45rem 0;
+      color: var(--secondary);
+    }
+
+    .tip-box {
+      background: var(--bg-soft);
+      border-left: 4px solid var(--accent);
+      padding: 0.68rem 0.9rem;
+      border-radius: 10px;
+      font-size: 0.87rem;
+      margin: 0.7rem 0;
+    }
+
+    .task-inputs {
+      margin-top: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .counter-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .quiz-option {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.62rem 0.85rem;
+      background: var(--bg-soft);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .quiz-option:hover {
+      border-color: var(--primary);
+    }
+
+    .key-box {
+      background: rgba(114, 9, 183, 0.08);
+      border: 2px dashed var(--purple);
+      padding: 0.85rem;
+      border-radius: 12px;
+    }
+
+    .confirm-check-area {
+      margin-top: 1rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .check-label {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 0.96rem;
+      color: var(--success);
+    }
+
+    .check-label input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--success);
+      cursor: pointer;
+    }
+
+    .status-stamp {
+      font-weight: 800;
+      font-size: 0.84rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      background: var(--bg-soft);
+    }
+
+    .status-stamp.completed {
+      background: var(--success);
+      color: #fff;
+    }
+
+    /* ==========================================================================
+       SECCIÓN DE MEDALLAS Y GRAN PREMIO FINAL (100% DEL JUEGO)
+       ========================================================================== */
+    .medals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 0.85rem;
+      margin-top: 0.9rem;
+    }
+
+    .medal-item {
+      background: var(--bg-soft);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 0.95rem;
+      text-align: center;
+      opacity: 0.65;
+      transition: all 0.3s;
+    }
+
+    .medal-item.unlocked {
+      opacity: 1;
+      border-color: var(--accent);
+      background: linear-gradient(180deg, var(--bg-card), var(--bg-soft));
+    }
+
+    .medal-icon {
+      font-size: 2rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .grand-prize-locked {
+      background: var(--bg-soft);
+      border: 3px dashed var(--accent);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      margin-top: 1.2rem;
+      text-align: center;
+    }
+
+    .grand-prize-unlocked {
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      border: 3px solid #f59e0b;
+      color: #78350f;
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-top: 1.2rem;
+      box-shadow: 0 10px 28px rgba(245, 158, 11, 0.25);
+    }
+
+    body.dark-mode .grand-prize-unlocked {
+      background: linear-gradient(135deg, #291d09, #451a03);
+      color: #fde68a;
+    }
+
+    .export-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-top: 0.6rem;
+    }
+
+    /* ==========================================================================
+       PIE DE PÁGINA OBLIGATORIO
+       ========================================================================== */
+    footer {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      margin-top: 2rem;
+      border-top: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+
+    footer a {
+      color: var(--primary);
+      font-weight: 800;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    footer a:hover {
+      color: var(--purple);
+      text-decoration: underline;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 600px) {
+      .welcome-hero h1 { font-size: 1.4rem; }
+      .card { padding: 1.1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       MINI MENÚ FLOTANTE EN LA ESQUINA SUPERIOR IZQUIERDA
+       ======================================================================== -->
+  <div class="floating-menu-wrapper" id="floatingMenuWrapper">
+    <button class="mini-menu-trigger" id="miniMenuBtn" title="Abrir menú de opciones" aria-label="Menú">☰</button>
+    <div class="mini-menu-dropdown" id="miniMenuDropdown">
+      <div class="mini-menu-header">
+        <strong>🧭 Aventura en Mi Colonia</strong>
+        <span>Exploración Real y Comunitaria</span>
+      </div>
+      <button class="menu-item-btn" id="btnSound">🔊 Sonido: ON</button>
+      <button class="menu-item-btn" id="btnTheme">🌙 Modo Nocturno</button>
+      <button class="menu-item-btn hidden" id="btnEditProfile">👤 Editar Mi Perfil</button>
+      <button class="menu-item-btn hidden" id="btnMenuWord" onclick="exportToWord()">📄 Descargar Word (.doc)</button>
+      <button class="menu-item-btn hidden" id="btnMenuExcel" onclick="exportToExcel()">📊 Descargar Excel (.xls)</button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       ADVERTENCIA AUTOMÁTICA PARA MENORES DE EDAD
+       ======================================================================== -->
+  <div id="minorSafetyBanner" class="safety-banner">
+    🛡️ AVISO DE EXPLORACIÓN SEGURA: Como eres menor de edad, recuerda realizar las misiones fuera de casa acompañado de mamá, papá o una persona adulta de confianza. ¡Aprender en familia es más divertido y seguro!
+  </div>
+
+  <main id="mainContainer" class="top-spacer">
+    <!-- ======================================================================
+         VISTA 1: BIENVENIDA, PRIVACIDAD Y CONFIGURACIÓN DEL EXPLORADOR
+         ====================================================================== -->
+    <section id="setupSection" class="card">
+      <div class="welcome-hero">
+        <h1>🌟 Aventura en Mi Colonia 🌟</h1>
+        <p>Un juego creado junto con los espacios culturales, deportivos y comunitarios de tu barrio para descubrir el mundo más allá de la pantalla.</p>
+      </div>
+
+      <div class="privacy-box">
+        <strong>🔒 Compromiso de Privacidad y Guardado Local en este Dispositivo:</strong><br />
+        Este juego guarda automáticamente tu progreso, tus escritos, poemas, respuestas y datos personales <strong>únicamente en la memoria interna de este celular o computadora</strong>. Tus datos <strong>no se suben a internet ni se comparten con nadie</strong>. Al ir completando cada nivel irás desbloqueando los centros comunitarios, y al completar <strong>todos los retos de todos los niveles</strong> revelarás la sede oficial de tu <strong>Gran Premio Final</strong>.
+      </div>
+
+      <form id="playerForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="playerName">1. Tu nombre o apodo de explorador(a) *</label>
+            <input type="text" id="playerName" required placeholder="Ej. Sofía Ramírez" />
+          </div>
+
+          <div class="form-group">
+            <label for="playerAge">2. Tu edad (años) *</label>
+            <input type="number" id="playerAge" min="4" max="99" required placeholder="Ej. 10" />
+          </div>
+
+          <div class="form-group">
+            <label for="isMinor">3. ¿Eres menor de 18 años? *</label>
+            <select id="isMinor" required>
+              <option value="si">Sí, soy menor de edad (Activar guía de acompañamiento adulto)</option>
+              <option value="no">No, soy mayor de edad (Modo explorador independiente / familiar)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="playerColony">4. Tu colonia, barrio o comunidad *</label>
+            <input type="text" id="playerColony" required placeholder="Ej. Colonia Centro / San Agustín" />
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 1.2rem;">
+          <label for="playerBio">5. Cuéntanos algo sobre ti (¿Qué te gustaría aprender, qué te gusta hacer o cuál es tu sueño?)</label>
+          <textarea id="playerBio" placeholder="Ej. Me gusta dibujar, quiero aprender a tocar guitarra, conocer museos y ayudar a cuidar los árboles de mi colonia..."></textarea>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center;">
+          <button type="submit" class="btn btn-primary">🚀 Guardar en este Dispositivo y Comenzar Aventura</button>
+          <button type="button" id="btnCancelEdit" class="btn btn-outline hidden">Cancelar</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ======================================================================
+         VISTA 2: TABLERO PRINCIPAL DEL JUEGO
+         ====================================================================== -->
+    <section id="gameSection" class="hidden">
+
+      <!-- TARJETA DE PROGRESO DEL EXPLORADOR -->
+      <div class="card">
+        <div class="dashboard-header">
+          <div class="explorer-badge">
+            <div class="avatar-circle" id="avatarInitial">E</div>
+            <div>
+              <h2 id="displayPlayerName" style="font-size: 1.25rem;">Explorador(a)</h2>
+              <p id="displayPlayerMeta" style="font-size: 0.86rem; color: var(--text-muted);"></p>
+            </div>
+          </div>
+
+          <div class="export-bar">
+            <button class="btn btn-secondary" onclick="exportToWord()">📄 Descargar Word (.doc)</button>
+            <button class="btn btn-purple" onclick="exportToExcel()">📊 Descargar Excel (.xls)</button>
+          </div>
+        </div>
+
+        <p id="displayPlayerBio" style="font-style: italic; font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.5rem;"></p>
+
+        <div class="progress-wrapper">
+          <div class="progress-labels">
+            <span>Progreso Total de la Aventura</span>
+            <span id="progressText">0 / 0 Misiones Completadas (0%)</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <div class="stats-pills" id="statsPills"></div>
+      </div>
+
+      <!-- PESTAÑAS DE MUNDOS / NIVELES PRINCIPALES -->
+      <nav class="tabs-nav" id="worldsNav"></nav>
+
+      <!-- CONTENEDOR DEL MUNDO ACTIVO, SU LUGAR DESBLOQUEABLE Y SUS SUB-NIVELES -->
+      <div id="activeWorldContainer"></div>
+
+      <!-- MEDALLAS -->
+      <div class="card">
+        <h3>🏅 Tus Medallas de Exploración Real</h3>
+        <p style="font-size: 0.88rem; color: var(--text-muted);">Cada nivel completado desbloquea una medalla y revela un centro comunitario aliado.</p>
+        <div class="medals-grid" id="medalsGrid"></div>
+      </div>
+
+      <!-- LUGARES COMUNITARIOS POR NIVEL Y GRAN PREMIO FINAL (100% COMPLETADO) -->
+      <div class="card" id="rewardSection">
+        <h3>🎁 Centros Comunitarios y Gran Premio Final</h3>
+        <p style="font-size: 0.9rem; margin-bottom: 0.75rem;">
+          Al completar <strong>todos los sub-niveles de cada nivel</strong>, se desbloqueará el espacio comunitario de ese nivel. Y al completar <strong>todos los retos de todos los niveles (100%)</strong>, se desbloqueará el <strong>Último Lugar de Entrega del Gran Premio Final</strong>:
+        </p>
+        <div id="alliedPlacesList"></div>
+        <div id="grandPrizeContainer"></div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       PIE DE PÁGINA OBLIGATORIO
+       ======================================================================== -->
+  <footer>
+    <a href="https://jaid227.github.io/EntropiaDigital/" target="_blank" rel="noopener noreferrer">
+      → © 2026 Mandrágora Entrópica | Desarrollo Web Estratégico ←
+    </a>
+  </footer>
+
+  <!-- ========================================================================
+       CONFIGURACIÓN DE DATOS EDITABLES DEL JUEGO Y LÓGICA COMPLETA
+       ======================================================================== -->
+  <script>
+    /* ==========================================================================
+       GUÍA RÁPIDA PARA ADMINISTRADORES / COORDINADORES COMUNITARIOS:
+       ¿CÓMO PERSONALIZAR LUGARES, WHATSAPP, PREGUNTAS, RETOS Y CLAVES?
+       ==========================================================================
+       Toda la estructura está en `GAME_CONFIG` justo debajo:
+       1. `finalGrandVenue`: Es el ÚLTIMO LUGAR DE ENTREGA DE PREMIO que se
+          desbloquea ÚNICAMENTE cuando el jugador completa el 100% de todos los
+          retos de todos los niveles.
+       2. `worlds`: Cada nivel principal tiene su `rewardVenue` (lugar que se
+          desbloquea al terminar ese nivel) y sus `levels` (sub-niveles/retos).
+       3. En cada reto dentro de `levels`:
+          - Cambia `requirePassword: true` y `password: "Entropía"` (o `"Entrópico"`,
+            o la clave que quieras). Si no requiere clave, pon `requirePassword: false`.
+       ========================================================================== */
+
+    const GAME_CONFIG = {
+      // ÚLTIMO LUGAR DE ENTREGA DE PREMIO (Se desbloquea al pasar TODOS los retos de TODOS los niveles)
+      finalGrandVenue: {
+        lockedHint: "Completa el 100% de todos los retos de todos los niveles para revelar el nombre, la dirección exacta y el WhatsApp de la Sede Principal donde recogerás tu Gran Premio Final.",
+        placeName: "Casa Central Comunitaria 'La Mandrágora Entrópica & Red Cultural'",
+        address: "Av. Principal de la Cultura #202, Plaza Central de la Colonia (Sábados y Domingos de 10:00 a 17:00 hrs)",
+        whatsappDisplay: "55 9146 1227",
+        whatsappNumber: "5215591461227",
+        prizeTitle: "Gran Reconocimiento Comunitario, Kit de Explorador(a) y Libro Especial",
+        rewardMessage: "¡FELICIDADES, GRAN EXPLORADOR(A)! Has superado absolutamente todos los retos de todos los niveles. Presenta tu Diario Impreso en Word o esta pantalla en la Sede Central para recibir tu Gran Premio Simbólico y Diploma Oficial."
+      },
+
+      // MUNDOS / NIVELES PRINCIPALES (Cada uno desbloquea su propio lugar y WhatsApp al terminarlo)
+      worlds: [
+        /* --------------------------------------------------------------------
+           MUNDO 1: FAMILIA Y RAÍCES
+           -------------------------------------------------------------------- */
+        {
+          id: "mundo_familia",
+          title: "Nivel 1: Familia y Raíces",
+          icon: "🏡",
+          medalName: "Corazón Familiar",
+          description: "Toda gran aventura empieza en casa. Platica, escucha, crea arte con palabras y fortalece tus hábitos diarios.",
+          rewardVenue: {
+            lockedHint: "Completa los 4 retos de 'Familia y Raíces' para desbloquear el nombre, dirección y WhatsApp del Centro Comunitario Familiar.",
+            placeName: "Centro Comunitario 'Casa de las Familias'",
+            address: "Calle Benito Juárez #18, Colonia Centro (Lunes a Viernes de 10:00 a 17:00 hrs)",
+            whatsappDisplay: "55 1234 5678",
+            whatsappNumber: "5215512345678",
+            prizeDescription: "Cuadernillo de Juegos Familiares y Primer Sello Oficial en tu Diario."
+          },
+          levels: [
+            {
+              id: "fam_1",
+              title: "Sub-nivel 1.1: El Tesoro de las Historias Familiares",
+              category: "Vida Real en Familia",
+              badgeClass: "badge-real",
+              place: "En casa, con mamá, papá, abuelos, tíos o hermanos",
+              description: "Siéntate a platicar sin pantallas con un integrante de tu familia durante al menos 15 minutos. Pregúntale: ¿A qué jugabas cuando tenías mi edad?, ¿cuál era tu comida favorita? y ¿qué consejo me das para la vida?",
+              tip: "💡 Consejo: Escucha con mucha atención y mírale a los ojos. ¡Las personas mayores guardan historias increíbles!",
+              type: "text",
+              promptLabel: "Escribe el nombre de tu familiar y lo más bonito que te contó:",
+              placeholder: "Platiqué con mi abuela Rosa y me contó que jugaba al avión y a las escondidas...",
+              requirePassword: false
+            },
+            {
+              id: "fam_2",
+              title: "Sub-nivel 1.2: Poeta del Hogar",
+              category: "Arte y Creación",
+              badgeClass: "badge-crea",
+              place: "En tu hogar o con alguien que te rodea",
+              description: "Escribe un poema corto (de 4 a 12 renglones) dedicado a tu familia, a tu mascota, a la naturaleza o a la amistad. Después, léeselo en voz alta a un familiar o persona cercana.",
+              tip: "💡 Consejo: No tiene que rimar perfecto; lo más importante es que salga de tu corazón y lo compartas en voz alta.",
+              type: "text",
+              promptLabel: "Escribe aquí tu poema original y a quién se lo leíste:",
+              placeholder: "En mi casa hay alegría, / como el sol por la mañana... (Se lo leí a mi mamá)",
+              requirePassword: false
+            },
+            {
+              id: "fam_3",
+              title: "Sub-nivel 1.3: Hábitos que Construyen Autonomía",
+              category: "Habilidades para la Vida",
+              badgeClass: "badge-real",
+              place: "En tu habitación y cocina",
+              description: "Aprender a cuidar nuestro espacio nos hace libres y responsables. Cumple estos 3 retos prácticos en tu casa hoy mismo:",
+              tip: "💡 Consejo: Si aún no sabes doblar bien tu ropa o lavar tu plato, pide que te enseñen cómo hacerlo paso a paso.",
+              type: "checklist",
+              checklistItems: [
+                "Tendí mi cama y ordené mis zapatos o útiles escolares.",
+                "Lavé mi plato y vaso después de comer (o ayudé a preparar alimentos).",
+                "Agradecí con una sonrisa a quien preparó la comida hoy."
+              ],
+              requirePassword: false
+            },
+            {
+              id: "fam_4",
+              title: "Sub-nivel 1.4: Sabiduría de la Convivencia",
+              category: "Conocimiento Social",
+              badgeClass: "badge-saber",
+              place: "Reflexión personal",
+              description: "Cuando surge un desacuerdo o enojo en familia o con amigos, ¿cuál es la mejor forma de resolverlo?",
+              tip: "💡 Consejo: Respirar profundo 3 veces antes de hablar ayuda a que nuestras palabras construyan paz.",
+              type: "quiz",
+              options: [
+                "Gritar más fuerte para ganar la discusión.",
+                "Respirar profundo, escuchar lo que siente la otra persona y hablar con respeto.",
+                "Quedarme callado para siempre y guardar rencor."
+              ],
+              correctIndex: 1,
+              requirePassword: false
+            }
+          ]
+        },
+
+        /* --------------------------------------------------------------------
+           MUNDO 2: EXPLORADOR DE MI COLONIA (INCLUYE MERCADO Y CLAVE "Entropía")
+           -------------------------------------------------------------------- */
+        {
+          id: "mundo_colonia",
+          title: "Nivel 2: Explorador de Mi Colonia",
+          icon: "🏘️",
+          medalName: "Investigador de Barrio",
+          description: "Sal a caminar con ojos de detective. Observa el comercio local, conoce tus espacios comunitarios y descubre los secretos de tu colonia.",
+          rewardVenue: {
+            lockedHint: "Completa los 3 retos de 'Explorador de Mi Colonia' para revelar el nombre, dirección y WhatsApp del Centro Cultural Aliado.",
+            placeName: "Centro Cultural Comunitario 'La Casa del Saber'",
+            address: "Calle Hidalgo #45, frente al Mercado Municipal (Martes a Sábado 10:00 - 18:00 hrs)",
+            whatsappDisplay: "55 2345 6789",
+            whatsappNumber: "5215523456789",
+            prizeDescription: "Pase libre a taller de artes plásticas y pin conmemorativo del barrio."
+          },
+          levels: [
+            {
+              id: "col_1",
+              title: "Sub-nivel 2.1: Misión Detective en el Mercado",
+              category: "Investigación de Campo",
+              badgeClass: "badge-real",
+              place: "Mercado público o tianguis de tu colonia",
+              description: "Visita el mercado o tianguis de tu colonia. Recorre sus pasillos con curiosidad, saluda con amabilidad y cuenta cuántos puestos de verduras/frutas hay y cuántas tortillerías encuentras alrededor o dentro.",
+              tip: "💡 Consejo: Pregunta a algún comerciante qué fruta o verdura es de temporada. ¡Aprenderás sobre alimentación saludable!",
+              type: "counter",
+              counter1Label: "¿Cuántos puestos de verduras y frutas contaste?",
+              counter2Label: "¿Cuántas tortillerías encontraste en tu recorrido?",
+              notesLabel: "Escribe qué fruta o verdura de temporada viste y qué fue lo que más te gustó del mercado:",
+              requirePassword: false
+            },
+            {
+              id: "col_2",
+              title: "Sub-nivel 2.2: Visita al Centro Cultural (Con Clave Secreta)",
+              category: "Espacio Comunitario Aliado",
+              badgeClass: "badge-clave",
+              place: "Centro Cultural Comunitario de tu colonia",
+              description: "Acude al Centro Cultural Comunitario, conoce sus talleres gratuitos o comunitarios y participa en una actividad o clase muestra. Al terminar, solicita al tallerista o encargado la palabra clave secreta para validar tu visita.",
+              tip: "💡 Pista de prueba: La clave configurada para este reto es: Entropía",
+              type: "text",
+              promptLabel: "Escribe qué talleres conociste en el Centro Cultural y qué te pareció la experiencia:",
+              placeholder: "Visité el centro cultural, conocí el taller de pintura y cerámica...",
+              requirePassword: true,
+              password: "Entropía"
+            },
+            {
+              id: "col_3",
+              title: "Sub-nivel 2.3: El Nombre de Nuestras Calles",
+              category: "Historia y Geografía Local",
+              badgeClass: "badge-saber",
+              place: "Tu calle o avenida principal",
+              description: "Observa el letrero con el nombre de tu calle o de una calle cercana. Investiga con tu familia o en un libro quién fue ese personaje histórico, fecha o lugar que le da nombre.",
+              tip: "💡 Consejo: Cada calle cuenta una historia. Conocerla nos conecta con el pasado de nuestro país.",
+              type: "text",
+              promptLabel: "Escribe el nombre de la calle y lo que investigaste sobre su significado:",
+              placeholder: "Mi calle se llama Benito Juárez, quien fue presidente de México y nació en Oaxaca...",
+              requirePassword: false
+            }
+          ]
+        },
+
+        /* --------------------------------------------------------------------
+           MUNDO 3: ARTE, CULTURA Y CONOCIMIENTO
+           -------------------------------------------------------------------- */
+        {
+          id: "mundo_cultura",
+          title: "Nivel 3: Arte, Cultura y Saber",
+          icon: "🏛️",
+          medalName: "Guardián del Saber",
+          description: "Los museos y los libros son máquinas del tiempo. Visita, lee, pregunta y expande tu mente más allá de lo básico.",
+          rewardVenue: {
+            lockedHint: "Completa los 3 retos de 'Arte, Cultura y Saber' para desbloquear el nombre, dirección y WhatsApp de la Biblioteca y Museo Local.",
+            placeName: "Biblioteca y Museo Local de la Memoria",
+            address: "Plaza Juárez #12, Planta Alta (Lunes a Sábado 09:00 - 19:00 hrs)",
+            whatsappDisplay: "55 3456 7890",
+            whatsappNumber: "5215534567890",
+            prizeDescription: "Credencial de lector honorario y un libro ilustrado de regalo."
+          },
+          levels: [
+            {
+              id: "cul_1",
+              title: "Sub-nivel 3.1: Expedición a un Museo o Exposición",
+              category: "Exploración Cultural",
+              badgeClass: "badge-real",
+              place: "Museo comunitario, museo de la ciudad o exposición cultural",
+              description: "Visita un museo (muchos tienen entrada gratuita los domingos o para estudiantes). Observa con calma las piezas, pinturas o fotografías y elige tu favorita.",
+              tip: "💡 Consejo: No intentes ver todo corriendo. Elige 3 objetos que llamen tu atención y lee sus cédulas explicativas.",
+              type: "text",
+              promptLabel: "Escribe el nombre del museo que visitaste, qué aprendiste y cuál fue tu pieza favorita:",
+              placeholder: "Fui al Museo... Me sorprendió mucho ver...",
+              requirePassword: false
+            },
+            {
+              id: "cul_2",
+              title: "Sub-nivel 3.2: Viajero de los Libros",
+              category: "Lectura y Comprensión",
+              badgeClass: "badge-crea",
+              place: "Biblioteca pública, sala de lectura o en casa",
+              description: "Elige un libro de cuentos, ciencia, historia o aventuras y léelo completo (o lee al menos 3 capítulos si es una novela larga). Comparte con tus propias palabras de qué trata.",
+              tip: "💡 Consejo: Leer 15 minutos antes de dormir mejora tu imaginación, ortografía y memoria.",
+              type: "text",
+              promptLabel: "Escribe el título del libro, su autor(a) y lo que aprendiste o sentiste al leerlo:",
+              placeholder: "Leí 'El Principito' de Antoine de Saint-Exupéry y aprendí que lo esencial es invisible a los ojos...",
+              requirePassword: false
+            },
+            {
+              id: "cul_3",
+              title: "Sub-nivel 3.3: Desafío de Conocimiento Global",
+              category: "Ciencia y Cultura General",
+              badgeClass: "badge-saber",
+              place: "Mente curiosa",
+              description: "¿Qué producen las plantas durante la fotosíntesis gracias a la luz del sol, el agua y el dióxido de carbono, siendo vital para que respiremos?",
+              tip: "💡 Consejo: Los árboles y plantas de nuestra colonia son nuestros mejores aliados para tener aire limpio.",
+              type: "quiz",
+              options: [
+                "Oxígeno y alimento (glucosa) para la planta.",
+                "Plástico y humo.",
+                "Únicamente agua salada."
+              ],
+              correctIndex: 0,
+              requirePassword: false
+            }
+          ]
+        },
+
+        /* --------------------------------------------------------------------
+           MUNDO 4: CUERPO EN MOVIMIENTO Y HABILIDADES (INCLUYE CLAVE "Entrópico")
+           -------------------------------------------------------------------- */
+        {
+          id: "mundo_cuerpo",
+          title: "Nivel 4: Cuerpo en Movimiento y Habilidades",
+          icon: "⚽",
+          medalName: "Atleta y Artista",
+          description: "Descubre lo que tu cuerpo y tus manos pueden lograr: prueba un deporte nuevo, aprende un ritmo de danza o domina una técnica artística.",
+          rewardVenue: {
+            lockedHint: "Completa los 3 retos de 'Cuerpo en Movimiento' para desbloquear el nombre, dirección y WhatsApp del Deportivo Comunitario.",
+            placeName: "Deportivo y Parque Comunitario 'Raíces en Movimiento'",
+            address: "Av. de los Deportes s/n, junto a la cancha principal (Lunes a Domingo 08:00 - 20:00 hrs)",
+            whatsappDisplay: "55 4567 8901",
+            whatsappNumber: "5215545678901",
+            prizeDescription: "Diploma deportivo/artístico y acceso gratuito a un mes de entrenamiento comunitario."
+          },
+          levels: [
+            {
+              id: "cue_1",
+              title: "Sub-nivel 4.1: Clase Muestra de Deporte, Danza o Arte (Con Clave)",
+              category: "Espacio Deportivo / Artístico Aliado",
+              badgeClass: "badge-clave",
+              place: "Deportivo, escuela de danza, dojo o taller artístico aliado",
+              description: "Atrévete a salir de tu zona de comodidad y toma una clase muestra de alguna disciplina nueva (fútbol, básquetbol, danza folklórica, karate, dibujo, teatro o música). Al finalizar la clase, pide al instructor la clave secreta.",
+              tip: "💡 Pista de prueba: La clave configurada para este reto es: Entrópico",
+              type: "text",
+              promptLabel: "Escribe qué deporte o arte practicaste, qué técnica nueva aprendiste y cómo te sentiste:",
+              placeholder: "Tomé una clase muestra de danza / básquetbol y aprendí a...",
+              requirePassword: true,
+              password: "Entrópico"
+            },
+            {
+              id: "cue_2",
+              title: "Sub-nivel 4.2: Primeros Auxilios y Autocuidado Básico",
+              category: "Habilidades para la Vida",
+              badgeClass: "badge-saber",
+              place: "Seguridad personal",
+              description: "Si estás jugando en el parque y te raspas ligeramente la rodilla, ¿qué es lo primero que debes hacer?",
+              tip: "💡 Consejo: Mantener la calma y limpiar las heridas con agua y jabón evita infecciones.",
+              type: "quiz",
+              options: [
+                "Ponerle tierra encima para que deje de arder.",
+                "Lavar la herida suavemente con agua limpia y jabón neutro, y avisar a un adulto.",
+                "No decirle a nadie y seguir jugando con la herida sucia."
+              ],
+              correctIndex: 1,
+              requirePassword: false
+            },
+            {
+              id: "cue_3",
+              title: "Sub-nivel 4.3: Reto de Coordinación y Ritmo",
+              category: "Práctica Física",
+              badgeClass: "badge-real",
+              place: "Patio de tu casa o parque",
+              description: "Dedica 20 minutos a mover tu cuerpo sin pantallas. Completa esta rutina de energía:",
+              tip: "💡 Consejo: Toma agua natural antes, durante y después de hacer ejercicio.",
+              type: "checklist",
+              checklistItems: [
+                "Realicé 5 minutos de calentamiento moviendo cuello, hombros, cintura y rodillas.",
+                "Practiqué saltar la cuerda, correr, bailar mi canción favorita o dominar un balón por 10 minutos.",
+                "Tomé un vaso grande de agua simple al terminar."
+              ],
+              requirePassword: false
+            }
+          ]
+        },
+
+        /* --------------------------------------------------------------------
+           MUNDO 5: GUARDIÁN DE LA COMUNIDAD
+           -------------------------------------------------------------------- */
+        {
+          id: "mundo_comunidad",
+          title: "Nivel 5: Guardián de la Comunidad",
+          icon: "🌱",
+          medalName: "Líder Comunitario",
+          description: "El nivel final: transforma lo aprendido en una acción positiva por tu entorno, la naturaleza y tus vecinos.",
+          rewardVenue: {
+            lockedHint: "Completa los 2 retos de 'Guardián de la Comunidad' para desbloquear el Vivero Comunitario donde recibirás tu árbol en maceta.",
+            placeName: "Vivero y Foro Ecológico 'Semillas del Barrio'",
+            address: "Calzada de los Árboles #104, Parque Ecológico de la Colonia (Sábados y Domingos 10:00 - 16:00 hrs)",
+            whatsappDisplay: "55 5678 9012",
+            whatsappNumber: "5215556789012",
+            prizeDescription: "Certificado de Guardián Ecológico y un árbol o planta en maceta para cuidar en casa."
+          },
+          levels: [
+            {
+              id: "com_1",
+              title: "Sub-nivel 5.1: Acción Verde por Mi Colonia",
+              category: "Ecología y Comunidad",
+              badgeClass: "badge-real",
+              place: "Tu banqueta, jardín, camellón o parque cercano",
+              description: "Realiza una acción concreta para mejorar el medio ambiente de tu entorno: riega un árbol de la calle, separa los residuos reciclables de tu casa durante una semana o recoge basura de un área verde (usando guantes o bolsa).",
+              tip: "💡 Consejo: Pequeñas acciones hechas por muchas personas cambian por completo nuestra colonia.",
+              type: "text",
+              promptLabel: "Describe qué acción ecológica realizaste y cómo ayudó a tu entorno:",
+              placeholder: "Regué los árboles de mi cuadra y separé el cartón y las botellas de plástico en casa...",
+              requirePassword: false
+            },
+            {
+              id: "com_2",
+              title: "Sub-nivel 5.2: Carta al Futuro Explorador",
+              category: "Reflexión Final",
+              badgeClass: "badge-crea",
+              place: "Tu Diario de Exploración",
+              description: "¡Has llegado al último reto de este nivel! Escribe un mensaje de consejo para otros niños, niñas o jóvenes de tu colonia que apenas van a empezar esta aventura, y cuenta cuál fue tu misión favorita de todo el juego.",
+              tip: "💡 Consejo: ¡Tu historia puede inspirar a otros a salir y descubrir cosas nuevas!",
+              type: "text",
+              promptLabel: "Escribe tu reflexión final y mensaje para la comunidad:",
+              placeholder: "Mi misión favorita fue... Les recomiendo a todos salir a conocer los espacios de nuestra colonia porque...",
+              requirePassword: false
+            }
+          ]
+        }
+      ]
+    };
+
+    /* ==========================================================================
+       ESTADO DE LA APLICACIÓN Y ALMACENAMIENTO LOCAL (localStorage)
+       ========================================================================== */
+    const STORAGE_KEY = "aventura_colonia_v3_data";
+
+    let appState = {
+      profile: null,
+      progress: {},
+      activeWorldIndex: 0,
+      darkMode: false,
+      soundEnabled: true
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          appState = { ...appState, ...parsed };
+        }
+      } catch (e) {
+        console.error("Error leyendo localStorage:", e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.error("Error guardando en localStorage:", e);
+      }
+    }
+
+    /* ==========================================================================
+       EFECTOS DE SONIDO SINTETIZADOS (Web Audio API)
+       ========================================================================== */
+    function playSound(type) {
+      if (!appState.soundEnabled) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        const now = ctx.currentTime;
+        if (type === "success") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.1);
+          osc.frequency.setValueAtTime(783.99, now + 0.2);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+          osc.start(now);
+          osc.stop(now + 0.45);
+        } else if (type === "click") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(440, now);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        } else if (type === "error") {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(200, now);
+          osc.frequency.setValueAtTime(160, now + 0.12);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        }
+      } catch (e) {}
+    }
+
+    /* ==========================================================================
+       INICIALIZACIÓN Y EVENTOS DEL MINI MENÚ
+       ========================================================================== */
+    document.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      applyThemeAndSoundUI();
+
+      const menuBtn = document.getElementById("miniMenuBtn");
+      const menuDropdown = document.getElementById("miniMenuDropdown");
+
+      menuBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        menuDropdown.classList.toggle("open");
+        playSound("click");
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!document.getElementById("floatingMenuWrapper").contains(e.target)) {
+          menuDropdown.classList.remove("open");
+        }
+      });
+
+      if (appState.profile && appState.profile.name) {
+        showGameView();
+      } else {
+        showSetupView(false);
+      }
+
+      document.getElementById("btnTheme").addEventListener("click", () => {
+        appState.darkMode = !appState.darkMode;
+        saveState();
+        applyThemeAndSoundUI();
+        playSound("click");
+      });
+
+      document.getElementById("btnSound").addEventListener("click", () => {
+        appState.soundEnabled = !appState.soundEnabled;
+        saveState();
+        applyThemeAndSoundUI();
+        if (appState.soundEnabled) playSound("click");
+      });
+
+      document.getElementById("btnEditProfile").addEventListener("click", () => {
+        menuDropdown.classList.remove("open");
+        playSound("click");
+        showSetupView(true);
+      });
+
+      document.getElementById("btnCancelEdit").addEventListener("click", () => {
+        playSound("click");
+        showGameView();
+      });
+
+      document.getElementById("playerForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("playerName").value.trim();
+        const age = document.getElementById("playerAge").value.trim();
+        const isMinor = document.getElementById("isMinor").value;
+        const colony = document.getElementById("playerColony").value.trim();
+        const bio = document.getElementById("playerBio").value.trim();
+
+        if (!name || !age || !colony) return;
+
+        appState.profile = {
+          name,
+          age,
+          isMinor,
+          colony,
+          bio,
+          updatedAt: new Date().toLocaleDateString("es-MX")
+        };
+        saveState();
+        playSound("success");
+        showGameView();
+      });
+    });
+
+    function applyThemeAndSoundUI() {
+      document.body.classList.toggle("dark-mode", appState.darkMode);
+      document.getElementById("btnTheme").textContent = appState.darkMode ? "☀️ Modo Claro" : "🌙 Modo Nocturno";
+      document.getElementById("btnSound").textContent = appState.soundEnabled ? "🔊 Sonido: ON" : "🔇 Sonido: OFF";
+    }
+
+    function showSetupView(isEditing) {
+      document.getElementById("setupSection").classList.remove("hidden");
+      document.getElementById("gameSection").classList.add("hidden");
+
+      if (isEditing && appState.profile) {
+        document.getElementById("playerName").value = appState.profile.name || "";
+        document.getElementById("playerAge").value = appState.profile.age || "";
+        document.getElementById("isMinor").value = appState.profile.isMinor || "si";
+        document.getElementById("playerColony").value = appState.profile.colony || "";
+        document.getElementById("playerBio").value = appState.profile.bio || "";
+        document.getElementById("btnCancelEdit").classList.remove("hidden");
+      } else {
+        document.getElementById("btnCancelEdit").classList.add("hidden");
+      }
+    }
+
+    function showGameView() {
+      document.getElementById("setupSection").classList.add("hidden");
+      document.getElementById("gameSection").classList.remove("hidden");
+
+      document.getElementById("btnEditProfile").classList.remove("hidden");
+      document.getElementById("btnMenuWord").classList.remove("hidden");
+      document.getElementById("btnMenuExcel").classList.remove("hidden");
+
+      const p = appState.profile;
+      const banner = document.getElementById("minorSafetyBanner");
+      const mainContainer = document.getElementById("mainContainer");
+
+      if (p.isMinor === "si") {
+        banner.classList.add("visible");
+        mainContainer.classList.remove("top-spacer");
+      } else {
+        banner.classList.remove("visible");
+        mainContainer.classList.add("top-spacer");
+      }
+
+      document.getElementById("avatarInitial").textContent = p.name.charAt(0).toUpperCase();
+      document.getElementById("displayPlayerName").textContent = `¡Hola, ${p.name}!`;
+      document.getElementById("displayPlayerMeta").textContent =
+        `${p.age} años • Colonia: ${p.colony} • ${p.isMinor === "si" ? "Explorador(a) con Guía Adulta" : "Explorador(a) Independiente"}`;
+      document.getElementById("displayPlayerBio").textContent =
+        p.bio ? `"${p.bio}"` : "Meta: Explorar mi colonia, aprender habilidades nuevas y compartir en comunidad.";
+
+      renderAll();
+    }
+
+    /* ==========================================================================
+       RENDERIZADO DE MUNDOS, SUB-NIVELES, LUGARES DESBLOQUEABLES Y GRAN PREMIO
+       ========================================================================== */
+    function renderAll() {
+      renderWorldsNav();
+      renderActiveWorld();
+      updateProgressAndMedals();
+      renderAlliedPlaces();
+    }
+
+    function renderWorldsNav() {
+      const nav = document.getElementById("worldsNav");
+      nav.innerHTML = "";
+
+      GAME_CONFIG.worlds.forEach((world, index) => {
+        const worldDone = isWorldCompleted(world);
+        const btn = document.createElement("button");
+        btn.className = `tab-btn ${index === appState.activeWorldIndex ? "active" : ""} ${worldDone ? "completed-world" : ""}`;
+        btn.innerHTML = `${world.icon} ${world.title} ${worldDone ? "✅" : ""}`;
+        btn.onclick = () => {
+          appState.activeWorldIndex = index;
+          saveState();
+          playSound("click");
+          renderAll();
+        };
+        nav.appendChild(btn);
+      });
+    }
+
+    function renderVenueCard(world, worldDone) {
+      const v = world.rewardVenue;
+      if (!worldDone) {
+        return `
+          <div class="venue-unlock-card venue-locked">
+            <h4 style="font-size: 1.05rem; margin-bottom: 0.35rem;">🔒 Espacio Comunitario de este Nivel (Bloqueado)</h4>
+            <p style="font-size: 0.9rem;">${escapeHtml(v.lockedHint)}</p>
+          </div>
+        `;
+      }
+
+      const waText = encodeURIComponent(`¡Hola! Soy ${appState.profile.name} y completé el ${world.title} del juego Aventura en Mi Colonia. Me gustaría información para acudir por mi recompensa/actividad.`);
+      const waLink = `https://wa.me/${v.whatsappNumber}?text=${waText}`;
+
+      return `
+        <div class="venue-unlock-card venue-unlocked">
+          <h4 style="font-size: 1.15rem; margin-bottom: 0.35rem;">🔓 ¡ESPACIO COMUNITARIO DESBLOQUEADO!</h4>
+          <p style="font-size: 0.92rem; margin-bottom: 0.5rem;">¡Felicidades! Has completado todos los retos de <strong>${escapeHtml(world.title)}</strong>. Aquí tienes los datos oficiales para recoger tu recompensa de nivel:</p>
+          <div class="venue-details-grid">
+            <div>
+              <strong>🏛️ Nombre del Lugar:</strong><br />
+              <span>${escapeHtml(v.placeName)}</span>
+            </div>
+            <div>
+              <strong>📍 Dirección:</strong><br />
+              <span>${escapeHtml(v.address)}</span>
+            </div>
+            <div>
+              <strong>📱 Teléfono / WhatsApp:</strong><br />
+              <span>${escapeHtml(v.whatsappDisplay)}</span>
+            </div>
+            <div>
+              <strong>🎁 Recompensa / Beneficio:</strong><br />
+              <span>${escapeHtml(v.prizeDescription)}</span>
+            </div>
+          </div>
+          <a href="${waLink}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+            💬 Enviar mensaje por WhatsApp (${escapeHtml(v.whatsappDisplay)})
+          </a>
+        </div>
+      `;
+    }
+
+    function renderActiveWorld() {
+      const container = document.getElementById("activeWorldContainer");
+      const world = GAME_CONFIG.worlds[appState.activeWorldIndex];
+      if (!world) return;
+
+      const worldDone = isWorldCompleted(world);
+
+      let html = `
+        <div class="world-banner">
+          <h3>${world.icon} ${world.title}</h3>
+          <p>${world.description}</p>
+        </div>
+
+        ${renderVenueCard(world, worldDone)}
+
+        <div class="challenges-grid">
+      `;
+
+      world.levels.forEach((level) => {
+        const saved = appState.progress[level.id] || {};
+        const isDone = !!saved.completed;
+
+        html += `
+          <article class="challenge-card ${isDone ? "done" : ""}" id="card_${level.id}">
+            <div class="challenge-header">
+              <div class="challenge-title">${level.title}</div>
+              <span class="badge-type ${level.badgeClass}">${level.category}</span>
+            </div>
+
+            <div class="place-tag">📍 Lugar de misión: ${level.place}</div>
+            <p>${level.description}</p>
+            <div class="tip-box">${level.tip}</div>
+
+            <div class="task-inputs">
+              ${renderLevelInputs(level, saved)}
+            </div>
+
+            <div class="confirm-check-area">
+              <label class="check-label">
+                <input type="checkbox" ${isDone ? "checked" : ""} onchange="toggleLevelComplete('${level.id}', this.checked)" />
+                <span>¡Listo! Ya cumplí este reto en la vida real y guardé mi respuesta</span>
+              </label>
+              <span class="status-stamp ${isDone ? "completed" : ""}">
+                ${isDone ? `✅ Completado (${saved.completedAt || "Guardado"})` : "⏳ Pendiente"}
+              </span>
+            </div>
+          </article>
+        `;
+      });
+
+      html += `</div>`;
+      container.innerHTML = html;
+    }
+
+    function renderLevelInputs(level, saved) {
+      let inputHtml = "";
+
+      if (level.type === "text") {
+        inputHtml += `
+          <div class="form-group">
+            <label>${level.promptLabel}</label>
+            <textarea
+              placeholder="${level.placeholder || "Escribe aquí tu experiencia..."}"
+              oninput="updateLevelField('${level.id}', 'text', this.value)"
+            >${escapeHtml(saved.text || "")}</textarea>
+          </div>
+        `;
+      }
+
+      if (level.type === "counter") {
+        inputHtml += `
+          <div class="counter-row">
+            <div class="form-group">
+              <label>${level.counter1Label}</label>
+              <input type="number" min="0" placeholder="0" value="${escapeHtml(saved.count1 || "")}"
+                oninput="updateLevelField('${level.id}', 'count1', this.value)" />
+            </div>
+            <div class="form-group">
+              <label>${level.counter2Label}</label>
+              <input type="number" min="0" placeholder="0" value="${escapeHtml(saved.count2 || "")}"
+                oninput="updateLevelField('${level.id}', 'count2', this.value)" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>${level.notesLabel}</label>
+            <textarea placeholder="Escribe tus observaciones del recorrido..."
+              oninput="updateLevelField('${level.id}', 'text', this.value)"
+            >${escapeHtml(saved.text || "")}</textarea>
+          </div>
+        `;
+      }
+
+      if (level.type === "quiz") {
+        inputHtml += `<div class="quiz-options">`;
+        level.options.forEach((opt, idx) => {
+          const checked = saved.selectedOption === idx ? "checked" : "";
+          inputHtml += `
+            <label class="quiz-option">
+              <input type="radio" name="quiz_${level.id}" ${checked}
+                onchange="updateLevelField('${level.id}', 'selectedOption', ${idx})" />
+              <span>${opt}</span>
+            </label>
+          `;
+        });
+        inputHtml += `</div>`;
+      }
+
+      if (level.type === "checklist") {
+        const checks = saved.checks || [];
+        inputHtml += `<div class="quiz-options">`;
+        level.checklistItems.forEach((item, idx) => {
+          const checked = checks[idx] ? "checked" : "";
+          inputHtml += `
+            <label class="quiz-option">
+              <input type="checkbox" ${checked}
+                onchange="updateChecklist('${level.id}', ${idx}, this.checked)" />
+              <span>${item}</span>
+            </label>
+          `;
+        });
+        inputHtml += `</div>`;
+      }
+
+      if (level.requirePassword) {
+        inputHtml += `
+          <div class="key-box">
+            <label style="font-weight: 800; color: var(--purple); display: block; margin-bottom: 0.35rem;">
+              🔑 Clave Secreta del Espacio Comunitario (Obligatoria para validar este nivel):
+            </label>
+            <input type="text" placeholder="Escribe la clave que te dieron en el lugar..."
+              value="${escapeHtml(saved.passwordInput || "")}"
+              oninput="updateLevelField('${level.id}', 'passwordInput', this.value)" />
+          </div>
+        `;
+      }
+
+      return inputHtml;
+    }
+
+    /* ==========================================================================
+       ACTUALIZACIÓN Y VALIDACIÓN DE RETOS
+       ========================================================================== */
+    function findLevelById(levelId) {
+      for (const w of GAME_CONFIG.worlds) {
+        for (const l of w.levels) {
+          if (l.id === levelId) return l;
+        }
+      }
+      return null;
+    }
+
+    function updateLevelField(levelId, field, value) {
+      if (!appState.progress[levelId]) appState.progress[levelId] = {};
+      appState.progress[levelId][field] = value;
+      saveState();
+    }
+
+    function updateChecklist(levelId, index, checked) {
+      if (!appState.progress[levelId]) appState.progress[levelId] = {};
+      if (!Array.isArray(appState.progress[levelId].checks)) {
+        appState.progress[levelId].checks = [];
+      }
+      appState.progress[levelId].checks[index] = checked;
+      saveState();
+      playSound("click");
+    }
+
+    function toggleLevelComplete(levelId, wantComplete) {
+      const level = findLevelById(levelId);
+      if (!level) return;
+
+      if (!appState.progress[levelId]) appState.progress[levelId] = {};
+      const saved = appState.progress[levelId];
+
+      if (!wantComplete) {
+        saved.completed = false;
+        saveState();
+        renderAll();
+        return;
+      }
+
+      if (level.type === "text") {
+        if (!saved.text || saved.text.trim().length < 8) {
+          alert("✍️ Antes de marcar la palomita, escribe lo que aprendiste, investigaste o creaste en el cuadro de texto.");
+          playSound("error");
+          renderActiveWorld();
+          return;
+        }
+      }
+
+      if (level.type === "counter") {
+        if (saved.count1 === undefined || saved.count1 === "" || saved.count2 === undefined || saved.count2 === "") {
+          alert("🔢 Por favor anota las cantidades que contaste en tu recorrido antes de completar el reto.");
+          playSound("error");
+          renderActiveWorld();
+          return;
+        }
+      }
+
+      if (level.type === "quiz") {
+        if (saved.selectedOption === undefined || saved.selectedOption === null) {
+          alert("❓ Selecciona una respuesta antes de marcar el nivel como completado.");
+          playSound("error");
+          renderActiveWorld();
+          return;
+        }
+        if (saved.selectedOption !== level.correctIndex) {
+          alert("🤔 ¡Casi! Revisa bien la pregunta y el consejo, e intenta con otra respuesta.");
+          playSound("error");
+          renderActiveWorld();
+          return;
+        }
+      }
+
+      if (level.type === "checklist") {
+        const checks = saved.checks || [];
+        const allChecked = level.checklistItems.every((_, idx) => checks[idx] === true);
+        if (!allChecked) {
+          alert("✅ Marca primero todos los pasos de la lista de hábitos para confirmar que los cumpliste.");
+          playSound("error");
+          renderActiveWorld();
+          return;
+        }
+      }
+
+      if (level.requirePassword) {
+        const userPass = (saved.passwordInput || "").trim().toLowerCase();
+        const expectedPass = (level.password || "").trim().toLowerCase();
+        if (userPass !== expectedPass) {
+          alert("🔑 La clave secreta no coincide. Pide la palabra clave al encargado o tallerista después de tomar tu clase muestra o visita.");
+          playSound("error");
+          renderActiveWorld();
+          return;
+        }
+      }
+
+      saved.completed = true;
+      saved.completedAt = new Date().toLocaleDateString("es-MX");
+      saveState();
+      playSound("success");
+      renderAll();
+    }
+
+    function isWorldCompleted(world) {
+      return world.levels.every((l) => appState.progress[l.id] && appState.progress[l.id].completed);
+    }
+
+    function getGlobalStats() {
+      let totalLevels = 0;
+      let completedLevels = 0;
+
+      GAME_CONFIG.worlds.forEach((w) => {
+        w.levels.forEach((l) => {
+          totalLevels++;
+          if (appState.progress[l.id] && appState.progress[l.id].completed) {
+            completedLevels++;
+          }
+        });
+      });
+
+      const pct = totalLevels > 0 ? Math.round((completedLevels / totalLevels) * 100) : 0;
+      const allCompleted = totalLevels > 0 && completedLevels === totalLevels;
+      return { totalLevels, completedLevels, pct, allCompleted };
+    }
+
+    function updateProgressAndMedals() {
+      const { totalLevels, completedLevels, pct, allCompleted } = getGlobalStats();
+
+      document.getElementById("progressText").textContent =
+        `${completedLevels} / ${totalLevels} Misiones Completadas (${pct}%)`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+
+      const worldsDoneCount = GAME_CONFIG.worlds.filter(isWorldCompleted).length;
+      document.getElementById("statsPills").innerHTML = `
+        <span class="pill">🌟 Avance: ${pct}%</span>
+        <span class="pill">🏅 Medallas: ${worldsDoneCount} / ${GAME_CONFIG.worlds.length}</span>
+        <span class="pill">📍 Centros Desbloqueados: ${worldsDoneCount} / ${GAME_CONFIG.worlds.length}</span>
+        <span class="pill">${allCompleted ? "🏆 Gran Premio Final: ¡DESBLOQUEADO!" : "🔒 Gran Premio Final: Bloqueado"}</span>
+      `;
+
+      const medalsGrid = document.getElementById("medalsGrid");
+      medalsGrid.innerHTML = "";
+      GAME_CONFIG.worlds.forEach((w) => {
+        const unlocked = isWorldCompleted(w);
+        const div = document.createElement("div");
+        div.className = `medal-item ${unlocked ? "unlocked" : ""}`;
+        div.innerHTML = `
+          <div class="medal-icon">${unlocked ? w.icon : "🔒"}</div>
+          <div style="font-weight: 800; font-size: 0.9rem;">${w.medalName}</div>
+          <div style="font-size: 0.78rem; color: var(--text-muted);">${unlocked ? "¡Desbloqueada!" : w.title}</div>
+        `;
+        medalsGrid.appendChild(div);
+      });
+
+      // Renderizar tarjeta del ÚLTIMO LUGAR DE ENTREGA DE PREMIO (requiere 100% de todos los retos de todos los niveles)
+      const grandContainer = document.getElementById("grandPrizeContainer");
+      const gv = GAME_CONFIG.finalGrandVenue;
+      const remaining = totalLevels - completedLevels;
+
+      if (!allCompleted) {
+        grandContainer.innerHTML = `
+          <div class="grand-prize-locked">
+            <div style="font-size: 2.2rem; margin-bottom: 0.3rem;">🔒🏆🔒</div>
+            <h4 style="font-size: 1.15rem; margin-bottom: 0.4rem;">ÚLTIMO LUGAR DE ENTREGA DEL GRAN PREMIO FINAL (BLOQUEADO)</h4>
+            <p style="font-size: 0.92rem; max-width: 680px; margin: 0 auto 0.5rem;">${escapeHtml(gv.lockedHint)}</p>
+            <span class="pill" style="display: inline-block; margin-top: 0.3rem;">
+              ⏳ Te faltan <strong>${remaining}</strong> reto(s) de los distintos niveles para desbloquear esta sede final.
+            </span>
+          </div>
+        `;
+      } else {
+        const waText = encodeURIComponent(`¡Hola! Soy ${appState.profile.name} y completé el 100% de TODOS los retos y niveles de Aventura en Mi Colonia. Quiero acudir por mi Gran Premio Final.`);
+        const waLink = `https://wa.me/${gv.whatsappNumber}?text=${waText}`;
+
+        grandContainer.innerHTML = `
+          <div class="grand-prize-unlocked">
+            <h4 style="font-size: 1.25rem; margin-bottom: 0.45rem;">🏆🔓 ¡SEDE DEL GRAN PREMIO FINAL DESBLOQUEADA!</h4>
+            <p style="margin-bottom: 0.65rem;"><strong>Explorador(a):</strong> ${escapeHtml(appState.profile.name)} (${escapeHtml(appState.profile.age)} años) — <strong>Colonia:</strong> ${escapeHtml(appState.profile.colony)}</p>
+            <p style="margin-bottom: 0.85rem;">${escapeHtml(gv.rewardMessage)}</p>
+            <div class="venue-details-grid">
+              <div>
+                <strong>🏛️ Sede Principal de Premiación:</strong><br />
+                <span>${escapeHtml(gv.placeName)}</span>
+              </div>
+              <div>
+                <strong>📍 Dirección Exacta:</strong><br />
+                <span>${escapeHtml(gv.address)}</span>
+              </div>
+              <div>
+                <strong>📱 WhatsApp Oficial:</strong><br />
+                <span>${escapeHtml(gv.whatsappDisplay)}</span>
+              </div>
+              <div>
+                <strong>🎁 Gran Premio Final:</strong><br />
+                <span>${escapeHtml(gv.prizeTitle)}</span>
+              </div>
+            </div>
+            <a href="${waLink}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" style="margin-top: 0.4rem;">
+              💬 Reclamar Gran Premio por WhatsApp (${escapeHtml(gv.whatsappDisplay)})
+            </a>
+          </div>
+        `;
+      }
+    }
+
+    function renderAlliedPlaces() {
+      const container = document.getElementById("alliedPlacesList");
+      let html = `<div class="medals-grid">`;
+
+      GAME_CONFIG.worlds.forEach((world) => {
+        const unlocked = isWorldCompleted(world);
+        const v = world.rewardVenue;
+
+        if (unlocked) {
+          const waText = encodeURIComponent(`¡Hola! Soy ${appState.profile.name} y completé el ${world.title} en Aventura en Mi Colonia.`);
+          const waLink = `https://wa.me/${v.whatsappNumber}?text=${waText}`;
+          html += `
+            <div class="medal-item unlocked" style="text-align: left; border-color: var(--success);">
+              <div style="font-weight: 800; color: var(--success); margin-bottom: 0.25rem;">🔓 ${escapeHtml(world.title)}</div>
+              <div style="font-weight: 800; font-size: 0.95rem; margin-bottom: 0.25rem;">🏛️ ${escapeHtml(v.placeName)}</div>
+              <div style="font-size: 0.82rem; margin-bottom: 0.25rem;"><strong>📍 Dirección:</strong> ${escapeHtml(v.address)}</div>
+              <div style="font-size: 0.82rem; margin-bottom: 0.45rem;"><strong>📱 WhatsApp:</strong> ${escapeHtml(v.whatsappDisplay)}</div>
+              <div style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.6rem;"><strong>🎁 Premio:</strong> ${escapeHtml(v.prizeDescription)}</div>
+              <a href="${waLink}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" style="padding: 0.45rem 0.85rem; font-size: 0.82rem; width: 100%;">
+                💬 Contactar por WhatsApp
+              </a>
+            </div>
+          `;
+        } else {
+          html += `
+            <div class="medal-item" style="text-align: left;">
+              <div style="font-weight: 800; margin-bottom: 0.25rem;">🔒 ${escapeHtml(world.title)}</div>
+              <div style="font-size: 0.83rem;">Completa todos los sub-niveles de este nivel para revelar el nombre del lugar, su dirección y su teléfono WhatsApp.</div>
+            </div>
+          `;
+        }
+      });
+
+      html += `</div>`;
+      container.innerHTML = html;
+    }
+
+    /* ==========================================================================
+       EXPORTACIÓN A WORD (.doc) Y EXCEL (.xls) LISTOS PARA IMPRIMIR
+       ========================================================================== */
+    function getFormattedResponseText(level, saved) {
+      if (!saved) return "Sin respuesta registrada aún.";
+      if (level.type === "text") {
+        return saved.text || "Sin respuesta escrita.";
+      }
+      if (level.type === "counter") {
+        return `${level.counter1Label}: ${saved.count1 || 0} | ${level.counter2Label}: ${saved.count2 || 0}. Notas: ${saved.text || "Ninguna"}`;
+      }
+      if (level.type === "quiz") {
+        return saved.selectedOption !== undefined
+          ? `Respuesta elegida: ${level.options[saved.selectedOption]}`
+          : "Sin respuesta seleccionada.";
+      }
+      if (level.type === "checklist") {
+        return level.checklistItems
+          .map((item, i) => `${saved.checks && saved.checks[i] ? "[✔]" : "[ ]"} ${item}`)
+          .join(" ; ");
+      }
+      return "";
+    }
+
+    function exportToWord() {
+      playSound("click");
+      const p = appState.profile;
+      const { allCompleted } = getGlobalStats();
+      const gv = GAME_CONFIG.finalGrandVenue;
+
+      let content = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office'
+              xmlns:w='urn:schemas-microsoft-com:office:word'
+              xmlns='http://www.w3.org/TR/REC-html40'>
+        <head><meta charset='utf-8'><title>Diario de Exploración - ${escapeHtml(p.name)}</title>
+        <style>
+          body { font-family: Arial, sans-serif; color: #1e293b; line-height: 1.5; }
+          h1 { color: #ff6b35; text-align: center; border-bottom: 2px solid #ff6b35; padding-bottom: 8px; }
+          h2 { color: #7209b7; background: #f3e8ff; padding: 6px 10px; margin-top: 20px; }
+          .profile-box { border: 2px solid #00a896; background: #f0fdfa; padding: 12px; margin-bottom: 18px; }
+          .venue-box { border: 2px solid #16a34a; background: #ecfdf5; padding: 10px; margin-bottom: 12px; }
+          .grand-box { border: 3px solid #f59e0b; background: #fffbeb; padding: 14px; margin-top: 20px; }
+          .mission-box { border: 1px solid #cbd5e1; padding: 10px; margin-bottom: 12px; page-break-inside: avoid; }
+          .status-ok { color: #16a34a; font-weight: bold; }
+          .status-pending { color: #d97706; font-weight: bold; }
+          .footer-note { margin-top: 25px; text-align: center; font-size: 11px; color: #64748b; }
+        </style>
+        </head><body>
+        <h1>🧭 DIARIO OFICIAL DE EXPLORACIÓN COMUNITARIA</h1>
+        <div class="profile-box">
+          <p><strong>Explorador(a):</strong> ${escapeHtml(p.name)} &nbsp;&nbsp;|&nbsp;&nbsp; <strong>Edad:</strong> ${escapeHtml(p.age)} años</p>
+          <p><strong>Colonia / Comunidad:</strong> ${escapeHtml(p.colony)} &nbsp;&nbsp;|&nbsp;&nbsp; <strong>Modalidad:</strong> ${p.isMinor === "si" ? "Menor de edad (Con acompañamiento adulto)" : "Independiente"}</p>
+          <p><strong>Sobre mí y mis metas:</strong> ${escapeHtml(p.bio || "Aprender y explorar mi comunidad.")}</p>
+        </div>
+      `;
+
+      GAME_CONFIG.worlds.forEach((world) => {
+        const worldDone = isWorldCompleted(world);
+        const v = world.rewardVenue;
+        content += `<h2>${world.icon} ${escapeHtml(world.title)}</h2>`;
+
+        if (worldDone) {
+          content += `
+            <div class="venue-box">
+              <p><strong>🔓 ESPACIO COMUNITARIO DESBLOQUEADO:</strong> ${escapeHtml(v.placeName)}</p>
+              <p><strong>Dirección:</strong> ${escapeHtml(v.address)} | <strong>WhatsApp:</strong> ${escapeHtml(v.whatsappDisplay)}</p>
+              <p><strong>Recompensa:</strong> ${escapeHtml(v.prizeDescription)}</p>
+            </div>
+          `;
+        } else {
+          content += `<p><em>Espacio comunitario de este nivel aún bloqueado (completa todos los sub-niveles para revelarlo).</em></p>`;
+        }
+
+        world.levels.forEach((level) => {
+          const saved = appState.progress[level.id] || {};
+          const responseText = getFormattedResponseText(level, saved);
+          content += `
+            <div class="mission-box">
+              <p><strong>${escapeHtml(level.title)}</strong> (${escapeHtml(level.category)})</p>
+              <p><em>Lugar:</em> ${escapeHtml(level.place)}</p>
+              <p><strong>Evidencia / Respuesta:</strong> ${escapeHtml(responseText)}</p>
+              ${level.requirePassword ? `<p><strong>Clave de Espacio Comunitario:</strong> ${saved.completed ? "Validada ✔" : "Pendiente"}</p>` : ""}
+              <p>Estado: <span class="${saved.completed ? "status-ok" : "status-pending"}">
+                ${saved.completed ? `✔ COMPLETADO (${saved.completedAt || ""})` : "⏳ PENDIENTE"}
+              </span></p>
+            </div>
+          `;
+        });
+      });
+
+      if (allCompleted) {
+        content += `
+          <div class="grand-box">
+            <h3>🏆 SEDE DEL GRAN PREMIO FINAL DESBLOQUEADA (100% COMPLETADO)</h3>
+            <p><strong>Lugar:</strong> ${escapeHtml(gv.placeName)}</p>
+            <p><strong>Dirección:</strong> ${escapeHtml(gv.address)}</p>
+            <p><strong>WhatsApp:</strong> ${escapeHtml(gv.whatsappDisplay)}</p>
+            <p><strong>Premio Final:</strong> ${escapeHtml(gv.prizeTitle)}</p>
+          </div>
+        `;
+      }
+
+      content += `
+        <div class="footer-note">
+          Documento generado localmente desde Aventura en Mi Colonia • © 2026 Mandrágora Entrópica
+        </div>
+        </body></html>
+      `;
+
+      downloadBlob(content, `Diario_Exploracion_${p.name.replace(/\s+/g, "_")}.doc`, "application/msword");
+    }
+
+    function exportToExcel() {
+      playSound("click");
+      const p = appState.profile;
+      const { allCompleted } = getGlobalStats();
+      const gv = GAME_CONFIG.finalGrandVenue;
+
+      let tableHtml = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office"
+              xmlns:x="urn:schemas-microsoft-com:office:excel"
+              xmlns="http://www.w3.org/TR/REC-html40">
+        <head><meta charset="UTF-8"></head><body>
+        <table border="1" style="border-collapse: collapse; font-family: Arial, sans-serif;">
+          <tr>
+            <th colspan="7" style="background:#ff6b35; color:#ffffff; font-size:16px; padding:10px;">
+              BITÁCORA DE EXPLORACIÓN COMUNITARIA - ${escapeHtml(p.name).toUpperCase()}
+            </th>
+          </tr>
+          <tr>
+            <td colspan="2"><strong>Edad:</strong> ${escapeHtml(p.age)} años</td>
+            <td colspan="2"><strong>Colonia:</strong> ${escapeHtml(p.colony)}</td>
+            <td colspan="3"><strong>Acompañamiento:</strong> ${p.isMinor === "si" ? "Menor con adulto" : "Mayor de edad"}</td>
+          </tr>
+          <tr>
+            <td colspan="7"><strong>Comentario Personal:</strong> ${escapeHtml(p.bio || "")}</td>
+          </tr>
+          <tr style="background:#7209b7; color:#ffffff; font-weight:bold;">
+            <th>Mundo / Nivel</th>
+            <th>Sub-nivel / Reto</th>
+            <th>Categoría</th>
+            <th>Lugar de Misión</th>
+            <th>Respuesta / Evidencia Escrita</th>
+            <th>Estado</th>
+            <th>Centro Comunitario Desbloqueado (Dirección y WhatsApp)</th>
+          </tr>
+      `;
+
+      GAME_CONFIG.worlds.forEach((world) => {
+        const worldDone = isWorldCompleted(world);
+        const v = world.rewardVenue;
+        const venueInfo = worldDone
+          ? `${v.placeName} | Dir: ${v.address} | WhatsApp: ${v.whatsappDisplay}`
+          : "Bloqueado hasta completar el nivel";
+
+        world.levels.forEach((level) => {
+          const saved = appState.progress[level.id] || {};
+          const responseText = getFormattedResponseText(level, saved);
+          const bgStatus = saved.completed ? "#dcfce7" : "#fef3c7";
+          tableHtml += `
+            <tr>
+              <td>${escapeHtml(world.title)}</td>
+              <td>${escapeHtml(level.title)}</td>
+              <td>${escapeHtml(level.category)}</td>
+              <td>${escapeHtml(level.place)}</td>
+              <td>${escapeHtml(responseText)}</td>
+              <td style="background:${bgStatus}; font-weight:bold;">
+                ${saved.completed ? `COMPLETADO (${saved.completedAt || ""})` : "PENDIENTE"}
+              </td>
+              <td>${escapeHtml(venueInfo)}</td>
+            </tr>
+          `;
+        });
+      });
+
+      const grandVenueSummary = allCompleted
+        ? `DESBLOQUEADO: ${gv.placeName} | Dir: ${gv.address} | WhatsApp: ${gv.whatsappDisplay} | Premio: ${gv.prizeTitle}`
+        : "BLOQUEADO: Requiere completar el 100% de todos los retos de todos los niveles.";
+
+      tableHtml += `
+        <tr style="background:#fef3c7; font-weight:bold;">
+          <td colspan="2">🏆 GRAN PREMIO FINAL (100% DEL JUEGO)</td>
+          <td colspan="5">${escapeHtml(grandVenueSummary)}</td>
+        </tr>
+      </table></body></html>`;
+
+      downloadBlob(tableHtml, `Bitacora_Exploracion_${p.name.replace(/\s+/g, "_")}.xls`, "application/vnd.ms-excel");
+    }
+
+    function downloadBlob(content, filename, mimeType) {
+      const blob = new Blob(["\ufeff", content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+  </script>
+</body>
+</html>
