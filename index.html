@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aventura en Mi Colonia | Juego Comunitario de Exploración Real</title>
+  <title>Proyecto Comunitario | Aventura en Mi Colonia</title>
   <style>
     /* ==========================================================================
        ESTILOS GENERALES Y VARIABLES DE TEMA (MODO CLARO Y MODO NOCTURNO)
@@ -20,6 +20,7 @@
       --accent: #f7b801;
       --purple: #7209b7;
       --success: #16a34a;
+      --danger: #dc2626;
       --whatsapp: #25d366;
       --border: #dbe4f0;
       --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
@@ -38,6 +39,7 @@
       --accent: #facc15;
       --purple: #a855f7;
       --success: #22c55e;
+      --danger: #ef4444;
       --border: #334155;
       --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
     }
@@ -47,6 +49,10 @@
       margin: 0;
       padding: 0;
       font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
@@ -93,16 +99,18 @@
       position: absolute;
       top: 54px;
       left: 0;
-      width: 265px;
+      width: 280px;
       background: var(--bg-card);
       border: 2px solid var(--border);
       border-radius: 16px;
       padding: 0.9rem;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
       display: none;
       flex-direction: column;
-      gap: 0.5rem;
+      gap: 0.48rem;
       animation: fadeInMenu 0.18s ease;
+      max-height: 85vh;
+      overflow-y: auto;
     }
 
     .mini-menu-dropdown.open {
@@ -115,9 +123,9 @@
     }
 
     .mini-menu-header {
-      padding-bottom: 0.5rem;
+      padding-bottom: 0.45rem;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 0.2rem;
+      margin-bottom: 0.15rem;
     }
 
     .mini-menu-header strong {
@@ -137,9 +145,9 @@
       background: var(--bg-soft);
       border: 1px solid var(--border);
       color: var(--text-main);
-      padding: 0.6rem 0.8rem;
+      padding: 0.56rem 0.78rem;
       border-radius: 11px;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 700;
       cursor: pointer;
       display: flex;
@@ -154,8 +162,19 @@
       border-color: var(--primary);
     }
 
+    .menu-item-btn.danger-menu {
+      color: var(--danger);
+      border-color: rgba(220, 38, 38, 0.35);
+    }
+
+    .menu-item-btn.danger-menu:hover {
+      background: var(--danger);
+      color: #ffffff;
+      border-color: var(--danger);
+    }
+
     /* ==========================================================================
-       BANNER DE SEGURIDAD PARA MENORES
+       BANNER DE SEGURIDAD PARA MENORES DE EDAD
        ========================================================================== */
     .safety-banner {
       background-color: #fef3c7;
@@ -179,7 +198,7 @@
     }
 
     /* ==========================================================================
-       CONTENEDOR PRINCIPAL
+       CONTENEDOR PRINCIPAL Y TARJETAS
        ========================================================================== */
     main {
       max-width: 1080px;
@@ -203,25 +222,135 @@
     }
 
     /* ==========================================================================
-       PANTALLA DE BIENVENIDA Y REGISTRO LOCAL
+       PANTALLA PRINCIPAL ("PROYECTO COMUNITARIO")
+       ========================================================================== */
+    .home-hero {
+      text-align: center;
+      padding: 1rem 0.5rem 1.2rem;
+    }
+
+    .home-pill-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--secondary), var(--purple));
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 0.32rem 0.9rem;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.6rem;
+      text-transform: uppercase;
+    }
+
+    .home-hero h1 {
+      font-size: 2.15rem;
+      color: var(--primary);
+      margin-bottom: 0.45rem;
+      line-height: 1.2;
+    }
+
+    .home-hero .subtitle {
+      font-size: 1.04rem;
+      color: var(--text-muted);
+      max-width: 720px;
+      margin: 0 auto 1.3rem;
+    }
+
+    .home-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.9rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .materials-highlight {
+      background: var(--bg-soft);
+      border-left: 5px solid var(--accent);
+      border-radius: 12px;
+      padding: 0.95rem 1.15rem;
+      margin: 1rem auto 0.5rem;
+      text-align: left;
+      max-width: 820px;
+      font-size: 0.92rem;
+    }
+
+    .project-info-panel {
+      margin-top: 1.3rem;
+      padding-top: 1.3rem;
+      border-top: 2px dashed var(--border);
+      text-align: left;
+      animation: fadeInMenu 0.25s ease;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 0.9rem;
+    }
+
+    .info-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem;
+    }
+
+    .info-box h4 {
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+      font-size: 1rem;
+    }
+
+    .social-links-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.6rem;
+    }
+
+    .social-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.4rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .social-chip:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* ==========================================================================
+       PANTALLA DE REGISTRO LOCAL E INSTRUCCIONES
        ========================================================================== */
     .welcome-hero {
       text-align: center;
-      padding: 0.5rem 0.5rem 1.2rem;
+      padding: 0.3rem 0.5rem 1rem;
     }
 
-    .welcome-hero h1 {
-      font-size: 1.75rem;
+    .welcome-hero h2 {
+      font-size: 1.65rem;
       color: var(--primary);
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.35rem;
     }
 
     .privacy-box {
       background: var(--bg-soft);
       border-left: 5px solid var(--secondary);
-      padding: 1rem 1.2rem;
+      padding: 0.95rem 1.15rem;
       border-radius: 12px;
-      margin: 1rem 0 1.4rem;
+      margin: 0.8rem 0 1.2rem;
       font-size: 0.9rem;
     }
 
@@ -254,7 +383,7 @@
       background: var(--bg-main);
       color: var(--text-main);
       font-size: 0.95rem;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, opacity 0.2s;
     }
 
     input:focus,
@@ -264,8 +393,16 @@
       border-color: var(--primary);
     }
 
+    input[readonly],
+    textarea[readonly],
+    input:disabled {
+      opacity: 0.78;
+      cursor: not-allowed;
+      border-style: dashed;
+    }
+
     textarea {
-      min-height: 100px;
+      min-height: 92px;
       resize: vertical;
     }
 
@@ -284,15 +421,40 @@
       transition: transform 0.15s, opacity 0.2s, background 0.2s;
     }
 
-    .btn:hover {
+    .btn:hover:not(:disabled) {
       transform: translateY(-2px);
     }
 
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-lg {
+      padding: 0.9rem 1.6rem;
+      font-size: 1.02rem;
+    }
+
+    .btn-sm {
+      padding: 0.42rem 0.8rem;
+      font-size: 0.8rem;
+      border-radius: 10px;
+    }
+
     .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
     .btn-secondary { background: var(--secondary); color: #fff; }
     .btn-purple { background: var(--purple); color: #fff; }
     .btn-whatsapp { background: var(--whatsapp); color: #064e3b; }
+    .btn-danger-outline {
+      background: transparent;
+      border: 1.5px solid var(--danger);
+      color: var(--danger);
+    }
+    .btn-danger-outline:hover {
+      background: var(--danger);
+      color: #fff;
+    }
     .btn-outline {
       background: transparent;
       border: 2px solid var(--border);
@@ -300,7 +462,7 @@
     }
 
     /* ==========================================================================
-       PANEL DEL EXPLORADOR (BARRA DE PROGRESO Y ESTADÍSTICAS)
+       PANEL DEL EXPLORADOR, RELOJ EN TIEMPO REAL Y CONTROLES DE DESCARGA
        ========================================================================== */
     .dashboard-header {
       display: flex;
@@ -328,6 +490,39 @@
       place-items: center;
       font-weight: 800;
       box-shadow: 0 4px 12px rgba(255, 107, 53, 0.35);
+    }
+
+    .export-panel-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.7rem 0.95rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .export-panel-box select {
+      width: auto;
+      padding: 0.45rem 0.75rem;
+      font-size: 0.84rem;
+      font-weight: 700;
+      border-radius: 10px;
+    }
+
+    .live-clock-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.85rem;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--secondary);
+      margin-bottom: 0.6rem;
     }
 
     .progress-wrapper {
@@ -412,13 +607,15 @@
     }
 
     /* ==========================================================================
-       TARJETA DE DESBLOQUEO DE PREMIO / LUGAR COMUNITARIO POR NIVEL
+       ANIMACIÓN GRADUAL AL DESBLOQUEAR UN LUGAR COMUNITARIO O GRAN PREMIO
        ========================================================================== */
     .venue-unlock-card {
       border-radius: var(--radius);
       padding: 1.25rem;
       margin-bottom: 1.3rem;
-      transition: all 0.3s ease;
+      transition: all 0.6s ease;
+      position: relative;
+      overflow: hidden;
     }
 
     .venue-locked {
@@ -439,6 +636,53 @@
       color: #ecfdf5;
     }
 
+    .just-unlocked-anim {
+      animation: venueGlowPulse 2.2s ease-out forwards;
+    }
+
+    .just-unlocked-anim .reveal-step-1 {
+      opacity: 0;
+      animation: gradualReveal 0.8s ease forwards 0.25s;
+    }
+
+    .just-unlocked-anim .reveal-step-2 {
+      opacity: 0;
+      animation: gradualReveal 0.9s ease forwards 0.75s;
+    }
+
+    .just-unlocked-anim .reveal-step-3 {
+      opacity: 0;
+      animation: gradualReveal 0.9s ease forwards 1.3s;
+    }
+
+    @keyframes venueGlowPulse {
+      0% {
+        transform: scale(0.96);
+        box-shadow: 0 0 0 0 rgba(247, 184, 1, 0.85);
+      }
+      45% {
+        transform: scale(1.02);
+        box-shadow: 0 0 28px 10px rgba(247, 184, 1, 0.45);
+      }
+      100% {
+        transform: scale(1);
+        box-shadow: 0 8px 20px rgba(22, 163, 74, 0.18);
+      }
+    }
+
+    @keyframes gradualReveal {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+        filter: blur(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+    }
+
     .venue-details-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -454,7 +698,7 @@
     }
 
     /* ==========================================================================
-       TARJETAS DE SUB-NIVELES / RETOS
+       TARJETAS DE SUB-NIVELES / RETOS Y BITÁCORA POR DÍAS
        ========================================================================== */
     .world-banner {
       background: linear-gradient(135deg, var(--bg-soft), var(--bg-card));
@@ -490,6 +734,19 @@
       border-color: var(--success);
     }
 
+    .locked-notice {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(22, 163, 74, 0.12);
+      color: var(--success);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.35rem 0.75rem;
+      border-radius: 9px;
+      margin-bottom: 0.5rem;
+    }
+
     .challenge-header {
       display: flex;
       flex-wrap: wrap;
@@ -520,11 +777,13 @@
     .badge-clave { background: #fae8ff; color: #86198f; }
     .badge-saber { background: #dcfce7; color: #166534; }
     .badge-crea { background: #fef3c7; color: #92400e; }
+    .badge-diario { background: #e0e7ff; color: #3730a3; }
 
     body.dark-mode .badge-real { background: #1e3a8a; color: #bfdbfe; }
     body.dark-mode .badge-clave { background: #581c87; color: #f5d0fe; }
     body.dark-mode .badge-saber { background: #14532d; color: #bbf7d0; }
     body.dark-mode .badge-crea { background: #78350f; color: #fde68a; }
+    body.dark-mode .badge-diario { background: #312e81; color: #c7d2fe; }
 
     .place-tag {
       display: inline-flex;
@@ -555,6 +814,41 @@
       gap: 0.75rem;
     }
 
+    .daily-tracker-box {
+      background: var(--bg-soft);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .daily-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .day-entry-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--secondary);
+      border-radius: 10px;
+      padding: 0.7rem 0.9rem;
+    }
+
+    .day-entry-meta {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--secondary);
+      margin-bottom: 0.25rem;
+    }
+
     .counter-row {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -572,7 +866,7 @@
       align-items: center;
       gap: 0.6rem;
       padding: 0.62rem 0.85rem;
-      background: var(--bg-soft);
+      background: var(--bg-card);
       border: 2px solid var(--border);
       border-radius: 12px;
       cursor: pointer;
@@ -607,7 +901,7 @@
       gap: 0.6rem;
       font-weight: 800;
       cursor: pointer;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       color: var(--success);
     }
 
@@ -618,9 +912,16 @@
       cursor: pointer;
     }
 
+    .challenge-actions-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
     .status-stamp {
       font-weight: 800;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       padding: 0.3rem 0.75rem;
       border-radius: 999px;
       background: var(--bg-soft);
@@ -686,13 +987,6 @@
       color: #fde68a;
     }
 
-    .export-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.7rem;
-      margin-top: 0.6rem;
-    }
-
     /* ==========================================================================
        PIE DE PÁGINA OBLIGATORIO
        ========================================================================== */
@@ -722,7 +1016,8 @@
     }
 
     @media (max-width: 600px) {
-      .welcome-hero h1 { font-size: 1.4rem; }
+      .home-hero h1 { font-size: 1.65rem; }
+      .welcome-hero h2 { font-size: 1.35rem; }
       .card { padding: 1.1rem; }
     }
   </style>
@@ -736,37 +1031,112 @@
     <button class="mini-menu-trigger" id="miniMenuBtn" title="Abrir menú de opciones" aria-label="Menú">☰</button>
     <div class="mini-menu-dropdown" id="miniMenuDropdown">
       <div class="mini-menu-header">
-        <strong>🧭 Aventura en Mi Colonia</strong>
-        <span>Exploración Real y Comunitaria</span>
+        <strong>🧭 Proyecto Comunitario</strong>
+        <span>Aventura en Mi Colonia</span>
       </div>
+      <button class="menu-item-btn" id="btnGoHome">🏠 Pantalla Principal</button>
       <button class="menu-item-btn" id="btnSound">🔊 Sonido: ON</button>
       <button class="menu-item-btn" id="btnTheme">🌙 Modo Nocturno</button>
       <button class="menu-item-btn hidden" id="btnEditProfile">👤 Editar Mi Perfil</button>
-      <button class="menu-item-btn hidden" id="btnMenuWord" onclick="exportToWord()">📄 Descargar Word (.doc)</button>
-      <button class="menu-item-btn hidden" id="btnMenuExcel" onclick="exportToExcel()">📊 Descargar Excel (.xls)</button>
+      <button class="menu-item-btn hidden" id="btnMenuWordFull" onclick="exportToWord('all')">📄 Word: Todo Completo</button>
+      <button class="menu-item-btn hidden" id="btnMenuWordWritten" onclick="exportToWord('written')">📝 Word: Solo lo Escrito</button>
+      <button class="menu-item-btn hidden" id="btnMenuExcelFull" onclick="exportToExcel('all')">📊 Excel: Todo Completo</button>
+      <button class="menu-item-btn hidden" id="btnMenuExcelWritten" onclick="exportToExcel('written')">📑 Excel: Solo lo Escrito</button>
+      <button class="menu-item-btn danger-menu" id="btnResetAll">🗑️ Reiniciar Todo el Juego</button>
     </div>
   </div>
 
   <!-- ========================================================================
-       ADVERTENCIA AUTOMÁTICA PARA MENORES DE EDAD
+       ADVERTENCIA AUTOMÁTICA PARA MENORES DE EDAD (<= 17 AÑOS)
        ======================================================================== -->
   <div id="minorSafetyBanner" class="safety-banner">
-    🛡️ AVISO DE EXPLORACIÓN SEGURA: Como eres menor de edad, recuerda realizar las misiones fuera de casa acompañado de mamá, papá o una persona adulta de confianza. ¡Aprender en familia es más divertido y seguro!
+    🛡️ AVISO DE EXPLORACIÓN SEGURA: Como tienes 17 años o menos, recuerda realizar las misiones fuera de casa acompañado de mamá, papá o una persona adulta de confianza. ¡Aprender en familia es más divertido y seguro!
   </div>
 
   <main id="mainContainer" class="top-spacer">
+
     <!-- ======================================================================
-         VISTA 1: BIENVENIDA, PRIVACIDAD Y CONFIGURACIÓN DEL EXPLORADOR
+         VISTA 0: PANTALLA PRINCIPAL ("PROYECTO COMUNITARIO")
          ====================================================================== -->
-    <section id="setupSection" class="card">
+    <section id="homeSection" class="card">
+      <div class="home-hero">
+        <span class="home-pill-badge">Red Cultural, Deportiva y Vecinal</span>
+        <h1>🌍 Proyecto Comunitario</h1>
+        <p class="subtitle">
+          <strong>Aventura en Mi Colonia:</strong> Una iniciativa abierta para niñas, niños, jóvenes y familias que transforma los parques, bibliotecas, mercados, centros culturales y hogares en escenarios vivos de aprendizaje real.
+        </p>
+
+        <div class="home-cta-group">
+          <button type="button" id="btnStartAdventure" class="btn btn-primary btn-lg">
+            🚀 Iniciar Aventura
+          </button>
+          <button type="button" id="btnToggleProjectInfo" class="btn btn-secondary btn-lg">
+            ℹ️ Información del Proyecto
+          </button>
+        </div>
+
+        <div class="materials-highlight">
+          <strong>🎒 ¿Qué necesitas para participar?</strong><br />
+          • <strong>Un dispositivo (celular, tableta o computadora):</strong> Para leer tus misiones, registrar tu avance en tiempo real y guardar tus respuestas localmente.<br />
+          • <strong>Una libreta física (opcional pero muy recomendada):</strong> Para anotar también a mano tus historias, poemas, observaciones del mercado o dibujos, y llevarla como <strong>evidencia física</strong> cuando visites los centros comunitarios aliados.
+        </div>
+
+        <!-- PANEL DESPLEGABLE DE INFORMACIÓN DEL PROYECTO, CONTACTO, ENLACES Y REDES -->
+        <div id="projectInfoPanel" class="project-info-panel hidden">
+          <h3 style="color: var(--primary); font-size: 1.3rem; margin-bottom: 0.4rem;">📖 Acerca del Proyecto Comunitario</h3>
+          <p style="font-size: 0.94rem; margin-bottom: 0.8rem;">
+            Este proyecto nace de la colaboración entre espacios culturales, educativos, deportivos y vecinos de la comunidad con el objetivo de fomentar la curiosidad, la lectura, el cuidado ambiental, la convivencia familiar y la apropiación positiva del espacio público más allá de las pantallas.
+          </p>
+
+          <div class="info-grid">
+            <div class="info-box">
+              <h4>🎯 ¿Cómo funciona?</h4>
+              <p style="font-size: 0.88rem;">
+                1. Registra tu perfil local (tus datos nunca salen de tu dispositivo).<br />
+                2. Cumple los retos en casa y en tu colonia.<br />
+                3. Desbloquea los centros comunitarios aliados de cada nivel y acude con tu diario impreso o tu libreta física por tus reconocimientos.
+              </p>
+            </div>
+
+            <div class="info-box">
+              <h4>📞 Contacto y Coordinación</h4>
+              <p style="font-size: 0.88rem;">
+                <strong>Coordinación General:</strong> Red Comunitaria &amp; La Mandrágora Entrópica<br />
+                <strong>WhatsApp de Informes:</strong> <a href="https://wa.me/5215591461227" target="_blank" rel="noopener noreferrer" style="color: var(--secondary); font-weight: 700;">55 9146 1227</a><br />
+                <strong>Correo:</strong> contacto@proyectocomunitario.org<br />
+                <strong>Horario de atención:</strong> Lunes a Sábado de 10:00 a 18:00 hrs.
+              </p>
+            </div>
+
+            <div class="info-box">
+              <h4>🌐 Enlaces y Redes Sociales</h4>
+              <p style="font-size: 0.86rem;">Síguenos, comparte tus evidencias y conoce las próximas actividades del barrio:</p>
+              <div class="social-links-list">
+                <a href="https://jaid227.github.io/EntropiaDigital/" target="_blank" rel="noopener noreferrer" class="social-chip">🌐 Sitio Web Oficial</a>
+                <a href="https://wa.me/5215591461227" target="_blank" rel="noopener noreferrer" class="social-chip">💬 WhatsApp</a>
+                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-chip">📘 Facebook</a>
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-chip">📸 Instagram</a>
+                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-chip">▶️ YouTube</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VISTA 1: INSTRUCCIONES, PRIVACIDAD Y REGISTRO DEL EXPLORADOR
+         ====================================================================== -->
+    <section id="setupSection" class="card hidden">
       <div class="welcome-hero">
-        <h1>🌟 Aventura en Mi Colonia 🌟</h1>
-        <p>Un juego creado junto con los espacios culturales, deportivos y comunitarios de tu barrio para descubrir el mundo más allá de la pantalla.</p>
+        <h2>🧭 Registro del Explorador(a)</h2>
+        <p>Configura tu perfil local para comenzar las misiones en tu colonia.</p>
       </div>
 
       <div class="privacy-box">
-        <strong>🔒 Compromiso de Privacidad y Guardado Local en este Dispositivo:</strong><br />
-        Este juego guarda automáticamente tu progreso, tus escritos, poemas, respuestas y datos personales <strong>únicamente en la memoria interna de este celular o computadora</strong>. Tus datos <strong>no se suben a internet ni se comparten con nadie</strong>. Al ir completando cada nivel irás desbloqueando los centros comunitarios, y al completar <strong>todos los retos de todos los niveles</strong> revelarás la sede oficial de tu <strong>Gran Premio Final</strong>.
+        <strong>📋 Instrucciones y Privacidad Local:</strong><br />
+        1. <strong>Materiales:</strong> Necesitas este <strong>dispositivo</strong> para llevar tu bitácora en tiempo real y, de forma <strong>opcional, una libreta física</strong> donde puedes escribir también todas tus respuestas y notas para llevarla como evidencia física al lugar comunitario.<br />
+        2. <strong>Privacidad 100% Local:</strong> Tus datos personales, respuestas y avances se guardan <strong>únicamente en la memoria interna de este navegador</strong>. Nada se envía a servidores externos.
       </div>
 
       <form id="playerForm">
@@ -778,15 +1148,17 @@
 
           <div class="form-group">
             <label for="playerAge">2. Tu edad (años) *</label>
-            <input type="number" id="playerAge" min="4" max="99" required placeholder="Ej. 10" />
+            <input type="number" id="playerAge" min="4" max="110" required placeholder="Ej. 10" />
           </div>
 
-          <div class="form-group">
-            <label for="isMinor">3. ¿Eres menor de 18 años? *</label>
-            <select id="isMinor" required>
-              <option value="si">Sí, soy menor de edad (Activar guía de acompañamiento adulto)</option>
-              <option value="no">No, soy mayor de edad (Modo explorador independiente / familiar)</option>
+          <!-- Si es <= 17 años se indica acompañamiento adulto automático; si es > 17 años aparece opción de si requiere acompañamiento o no -->
+          <div class="form-group" id="accompanimentGroup">
+            <label for="needsAccompaniment" id="accompanimentLabel">3. Modalidad de acompañamiento *</label>
+            <select id="needsAccompaniment" required>
+              <option value="si">Sí, requiero / prefiero acompañamiento durante los recorridos</option>
+              <option value="no">No requiero acompañamiento (Exploración independiente)</option>
             </select>
+            <small id="ageHintText" style="font-size: 0.78rem; color: var(--text-muted);"></small>
           </div>
 
           <div class="form-group">
@@ -801,8 +1173,9 @@
         </div>
 
         <div style="display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center;">
-          <button type="submit" class="btn btn-primary">🚀 Guardar en este Dispositivo y Comenzar Aventura</button>
-          <button type="button" id="btnCancelEdit" class="btn btn-outline hidden">Cancelar</button>
+          <button type="submit" class="btn btn-primary">🚀 Guardar Datos y Entrar al Tablero</button>
+          <button type="button" id="btnBackToHomeFromSetup" class="btn btn-outline">← Volver a Portada</button>
+          <button type="button" id="btnCancelEdit" class="btn btn-outline hidden">Cancelar Edición</button>
         </div>
       </form>
     </section>
@@ -812,7 +1185,7 @@
          ====================================================================== -->
     <section id="gameSection" class="hidden">
 
-      <!-- TARJETA DE PROGRESO DEL EXPLORADOR -->
+      <!-- TARJETA DE PROGRESO DEL EXPLORADOR, FECHA REAL Y DESCARGAS -->
       <div class="card">
         <div class="dashboard-header">
           <div class="explorer-badge">
@@ -823,12 +1196,13 @@
             </div>
           </div>
 
-          <div class="export-bar">
-            <button class="btn btn-secondary" onclick="exportToWord()">📄 Descargar Word (.doc)</button>
-            <button class="btn btn-purple" onclick="exportToExcel()">📊 Descargar Excel (.xls)</button>
+          <!-- SELECTOR DE MODO DE DESCARGA (COMPLETO O SOLO LO ESCRITO) -->
+          <div class="export-panel-box">
+            
           </div>
         </div>
 
+        <div class="live-clock-badge" id="liveRealDateClock">📅 Cargando fecha real...</div>
         <p id="displayPlayerBio" style="font-style: italic; font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.5rem;"></p>
 
         <div class="progress-wrapper">
@@ -883,23 +1257,7 @@
        CONFIGURACIÓN DE DATOS EDITABLES DEL JUEGO Y LÓGICA COMPLETA
        ======================================================================== -->
   <script>
-    /* ==========================================================================
-       GUÍA RÁPIDA PARA ADMINISTRADORES / COORDINADORES COMUNITARIOS:
-       ¿CÓMO PERSONALIZAR LUGARES, WHATSAPP, PREGUNTAS, RETOS Y CLAVES?
-       ==========================================================================
-       Toda la estructura está en `GAME_CONFIG` justo debajo:
-       1. `finalGrandVenue`: Es el ÚLTIMO LUGAR DE ENTREGA DE PREMIO que se
-          desbloquea ÚNICAMENTE cuando el jugador completa el 100% de todos los
-          retos de todos los niveles.
-       2. `worlds`: Cada nivel principal tiene su `rewardVenue` (lugar que se
-          desbloquea al terminar ese nivel) y sus `levels` (sub-niveles/retos).
-       3. En cada reto dentro de `levels`:
-          - Cambia `requirePassword: true` y `password: "Entropía"` (o `"Entrópico"`,
-            o la clave que quieras). Si no requiere clave, pon `requirePassword: false`.
-       ========================================================================== */
-
     const GAME_CONFIG = {
-      // ÚLTIMO LUGAR DE ENTREGA DE PREMIO (Se desbloquea al pasar TODOS los retos de TODOS los niveles)
       finalGrandVenue: {
         lockedHint: "Completa el 100% de todos los retos de todos los niveles para revelar el nombre, la dirección exacta y el WhatsApp de la Sede Principal donde recogerás tu Gran Premio Final.",
         placeName: "Casa Central Comunitaria 'La Mandrágora Entrópica & Red Cultural'",
@@ -907,10 +1265,9 @@
         whatsappDisplay: "55 9146 1227",
         whatsappNumber: "5215591461227",
         prizeTitle: "Gran Reconocimiento Comunitario, Kit de Explorador(a) y Libro Especial",
-        rewardMessage: "¡FELICIDADES, GRAN EXPLORADOR(A)! Has superado absolutamente todos los retos de todos los niveles. Presenta tu Diario Impreso en Word o esta pantalla en la Sede Central para recibir tu Gran Premio Simbólico y Diploma Oficial."
+        rewardMessage: "¡FELICIDADES, GRAN EXPLORADOR(A)! Has superado absolutamente todos los retos de todos los niveles. Presenta tu Diario Impreso en Word o tu libreta física en la Sede Central para recibir tu Gran Premio Simbólico y Diploma Oficial."
       },
 
-      // MUNDOS / NIVELES PRINCIPALES (Cada uno desbloquea su propio lugar y WhatsApp al terminarlo)
       worlds: [
         /* --------------------------------------------------------------------
            MUNDO 1: FAMILIA Y RAÍCES
@@ -937,7 +1294,7 @@
               badgeClass: "badge-real",
               place: "En casa, con mamá, papá, abuelos, tíos o hermanos",
               description: "Siéntate a platicar sin pantallas con un integrante de tu familia durante al menos 15 minutos. Pregúntale: ¿A qué jugabas cuando tenías mi edad?, ¿cuál era tu comida favorita? y ¿qué consejo me das para la vida?",
-              tip: "💡 Consejo: Escucha con mucha atención y mírale a los ojos. ¡Las personas mayores guardan historias increíbles!",
+              tip: "💡 Consejo: Escucha con mucha atención y mírale a los ojos. ¡También puedes anotar la historia en tu libreta física opcional!",
               type: "text",
               promptLabel: "Escribe el nombre de tu familiar y lo más bonito que te contó:",
               placeholder: "Platiqué con mi abuela Rosa y me contó que jugaba al avión y a las escondidas...",
@@ -958,18 +1315,22 @@
             },
             {
               id: "fam_3",
-              title: "Sub-nivel 1.3: Hábitos que Construyen Autonomía",
-              category: "Habilidades para la Vida",
-              badgeClass: "badge-real",
+              title: "Sub-nivel 1.3: Hábitos que Construyen Autonomía (5 Días)",
+              category: "Hábito Diario • Tiempo Real",
+              badgeClass: "badge-diario",
               place: "En tu habitación y cocina",
-              description: "Aprender a cuidar nuestro espacio nos hace libres y responsables. Cumple estos 3 retos prácticos en tu casa hoy mismo:",
-              tip: "💡 Consejo: Si aún no sabes doblar bien tu ropa o lavar tu plato, pide que te enseñen cómo hacerlo paso a paso.",
-              type: "checklist",
-              checklistItems: [
+              description: "Aprender a cuidar nuestro espacio nos hace libres y responsables. Cumple estos 3 hábitos prácticos en tu casa durante 5 días reales distintos y guarda tu avance de cada día:",
+              tip: "💡 Consejo: Si aún no sabes doblar bien tu ropa o lavar tu plato, pide que te enseñen cómo hacerlo paso a paso. ¡La constancia crea grandes hábitos!",
+              type: "daily_log",
+              daysRequired: 5,
+              strictRealDate: true,
+              dailyChecklistItems: [
                 "Tendí mi cama y ordené mis zapatos o útiles escolares.",
                 "Lavé mi plato y vaso después de comer (o ayudé a preparar alimentos).",
                 "Agradecí con una sonrisa a quien preparó la comida hoy."
               ],
+              promptLabel: "Escribe brevemente cómo te fue hoy con tus hábitos en casa:",
+              placeholder: "Hoy tendí mi cama temprano, lavé mi plato y ayudé a recoger la mesa...",
               requirePassword: false
             },
             {
@@ -1017,7 +1378,7 @@
               badgeClass: "badge-real",
               place: "Mercado público o tianguis de tu colonia",
               description: "Visita el mercado o tianguis de tu colonia. Recorre sus pasillos con curiosidad, saluda con amabilidad y cuenta cuántos puestos de verduras/frutas hay y cuántas tortillerías encuentras alrededor o dentro.",
-              tip: "💡 Consejo: Pregunta a algún comerciante qué fruta o verdura es de temporada. ¡Aprenderás sobre alimentación saludable!",
+              tip: "💡 Consejo: Lleva tu libreta opcional para ir anotando lo que cuentas y pregunta a algún comerciante qué fruta o verdura es de temporada.",
               type: "counter",
               counter1Label: "¿Cuántos puestos de verduras y frutas contaste?",
               counter2Label: "¿Cuántas tortillerías encontraste en tu recorrido?",
@@ -1062,7 +1423,7 @@
           title: "Nivel 3: Arte, Cultura y Saber",
           icon: "🏛️",
           medalName: "Guardián del Saber",
-          description: "Los museos y los libros son máquinas del tiempo. Visita, lee, pregunta y expande tu mente más allá de lo básico.",
+          description: "Los museos y los libros son máquinas del tiempo. Visita, lee todos los días y expande tu mente más allá de lo básico.",
           rewardVenue: {
             lockedHint: "Completa los 3 retos de 'Arte, Cultura y Saber' para desbloquear el nombre, dirección y WhatsApp de la Biblioteca y Museo Local.",
             placeName: "Biblioteca y Museo Local de la Memoria",
@@ -1087,15 +1448,17 @@
             },
             {
               id: "cul_2",
-              title: "Sub-nivel 3.2: Viajero de los Libros",
-              category: "Lectura y Comprensión",
-              badgeClass: "badge-crea",
+              title: "Sub-nivel 3.2: Hábito de Lectura Diaria (3 Días en Tiempo Real)",
+              category: "Hábito Diario • Tiempo Real",
+              badgeClass: "badge-diario",
               place: "Biblioteca pública, sala de lectura o en casa",
-              description: "Elige un libro de cuentos, ciencia, historia o aventuras y léelo completo (o lee al menos 3 capítulos si es una novela larga). Comparte con tus propias palabras de qué trata.",
-              tip: "💡 Consejo: Leer 15 minutos antes de dormir mejora tu imaginación, ortografía y memoria.",
-              type: "text",
-              promptLabel: "Escribe el título del libro, su autor(a) y lo que aprendiste o sentiste al leerlo:",
-              placeholder: "Leí 'El Principito' de Antoine de Saint-Exupéry y aprendí que lo esencial es invisible a los ojos...",
+              description: "Elige un libro de cuentos, ciencia, historia o aventuras y lee al menos 15 minutos diarios durante 3 días reales distintos. En el Día 1 escribe el título del libro y lo que leíste hoy; mañana regresa para registrar el Día 2, y así hasta completar los 3 días.",
+              tip: "💡 Consejo: El sistema usa la fecha real de tu dispositivo para registrar cada día de lectura. ¡La constancia crea grandes lectores!",
+              type: "daily_log",
+              daysRequired: 3,
+              strictRealDate: true,
+              promptLabel: "Escribe el nombre del libro y lo que leíste o aprendiste en el día de hoy:",
+              placeholder: "Hoy leí el capítulo 1 de 'El Principito' y aprendí que...",
               requirePassword: false
             },
             {
@@ -1206,15 +1569,17 @@
           levels: [
             {
               id: "com_1",
-              title: "Sub-nivel 5.1: Acción Verde por Mi Colonia",
-              category: "Ecología y Comunidad",
-              badgeClass: "badge-real",
+              title: "Sub-nivel 5.1: Bitácora Verde por Mi Colonia (Días Indefinidos)",
+              category: "Hábito Ecológico • Días Libres",
+              badgeClass: "badge-diario",
               place: "Tu banqueta, jardín, camellón o parque cercano",
-              description: "Realiza una acción concreta para mejorar el medio ambiente de tu entorno: riega un árbol de la calle, separa los residuos reciclables de tu casa durante una semana o recoge basura de un área verde (usando guantes o bolsa).",
-              tip: "💡 Consejo: Pequeñas acciones hechas por muchas personas cambian por completo nuestra colonia.",
-              type: "text",
-              promptLabel: "Describe qué acción ecológica realizaste y cómo ayudó a tu entorno:",
-              placeholder: "Regué los árboles de mi cuadra y separé el cartón y las botellas de plástico en casa...",
+              description: "Realiza acciones ecológicas por tu entorno (regar un árbol, separar residuos, cuidar plantas) y registra cada día que lo hagas. Este reto admite días indefinidos: puedes registrar desde 1 día hasta todos los días que quieras seguir cuidando tu colonia antes de marcarlo como completado.",
+              tip: "💡 Consejo: Cada día que regreses podrás agregar una nueva entrada con la fecha real de ese día.",
+              type: "daily_log",
+              daysRequired: 0,
+              strictRealDate: true,
+              promptLabel: "Describe qué acción ecológica realizaste hoy por tu colonia:",
+              placeholder: "Hoy regué los árboles de mi cuadra y separé el cartón y el plástico...",
               requirePassword: false
             },
             {
@@ -1236,9 +1601,47 @@
     };
 
     /* ==========================================================================
+       UTILIDADES DE FECHA Y HORA EN TIEMPO REAL
+       ========================================================================== */
+    function getTodayISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function formatSpanishDateTime(dateObj) {
+      return dateObj.toLocaleDateString("es-MX", {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+      }) + " • " + dateObj.toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    }
+
+    function formatSpanishShortDate(dateObj) {
+      return dateObj.toLocaleDateString("es-MX", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+      });
+    }
+
+    function startLiveClock() {
+      const el = document.getElementById("liveRealDateClock");
+      if (!el) return;
+      const update = () => {
+        el.textContent = `📅 Tiempo Real: ${formatSpanishDateTime(new Date())}`;
+      };
+      update();
+      setInterval(update, 1000);
+    }
+
+    /* ==========================================================================
        ESTADO DE LA APLICACIÓN Y ALMACENAMIENTO LOCAL (localStorage)
        ========================================================================== */
-    const STORAGE_KEY = "aventura_colonia_v3_data";
+    const STORAGE_KEY = "proyecto_comunitario_v6_data";
 
     let appState = {
       profile: null,
@@ -1247,6 +1650,8 @@
       darkMode: false,
       soundEnabled: true
     };
+
+    let recentlyUnlockedTargetId = null;
 
     function loadState() {
       try {
@@ -1290,6 +1695,16 @@
           gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
           osc.start(now);
           osc.stop(now + 0.45);
+        } else if (type === "unlock") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(440, now);
+          osc.frequency.setValueAtTime(554.37, now + 0.14);
+          osc.frequency.setValueAtTime(659.25, now + 0.28);
+          osc.frequency.setValueAtTime(880, now + 0.42);
+          gain.gain.setValueAtTime(0.22, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.85);
+          osc.start(now);
+          osc.stop(now + 0.85);
         } else if (type === "click") {
           osc.type = "sine";
           osc.frequency.setValueAtTime(440, now);
@@ -1310,11 +1725,39 @@
     }
 
     /* ==========================================================================
-       INICIALIZACIÓN Y EVENTOS DEL MINI MENÚ
+       CONTROL DINÁMICO DE EDAD Y ACOMPAÑAMIENTO (> 17 AÑOS VS <= 17 AÑOS)
+       ========================================================================== */
+    function handleAgeInputChange() {
+      const ageVal = parseInt(document.getElementById("playerAge").value, 10);
+      const accSelect = document.getElementById("needsAccompaniment");
+      const accLabel = document.getElementById("accompanimentLabel");
+      const hintText = document.getElementById("ageHintText");
+
+      if (!isNaN(ageVal) && ageVal <= 17) {
+        accLabel.textContent = "3. Acompañamiento para menores de 18 años *";
+        accSelect.innerHTML = `
+          <option value="si">Menor de 18 años (Con acompañamiento de persona adulta de confianza)</option>
+        `;
+        hintText.textContent = "Por seguridad, a menores de 18 años se les activa la guía de acompañamiento adulto.";
+      } else {
+        accLabel.textContent = "3. ¿Requieres acompañamiento durante las actividades? *";
+        const prevVal = accSelect.value || "no";
+        accSelect.innerHTML = `
+          <option value="no">No requiero acompañamiento (Exploración independiente)</option>
+          <option value="si">Sí, requiero / prefiero acompañamiento durante las actividades</option>
+        `;
+        accSelect.value = prevVal === "si" ? "si" : "no";
+        hintText.textContent = "Mayor de 17 años: no se muestra advertencia de menor de edad y puedes elegir si deseas acompañamiento.";
+      }
+    }
+
+    /* ==========================================================================
+       INICIALIZACIÓN Y NAVEGACIÓN ENTRE VISTAS
        ========================================================================== */
     document.addEventListener("DOMContentLoaded", () => {
       loadState();
       applyThemeAndSoundUI();
+      startLiveClock();
 
       const menuBtn = document.getElementById("miniMenuBtn");
       const menuDropdown = document.getElementById("miniMenuDropdown");
@@ -1331,12 +1774,44 @@
         }
       });
 
-      if (appState.profile && appState.profile.name) {
-        showGameView();
-      } else {
-        showSetupView(false);
-      }
+      // Siempre arranca en la Pantalla Principal "Proyecto Comunitario"
+      showHomeView();
 
+      // Botón "Iniciar Aventura" en portada
+      document.getElementById("btnStartAdventure").addEventListener("click", () => {
+        playSound("click");
+        if (appState.profile && appState.profile.name) {
+          showGameView();
+        } else {
+          showSetupView(false);
+        }
+      });
+
+      // Botón desplegable "Información del Proyecto"
+      document.getElementById("btnToggleProjectInfo").addEventListener("click", () => {
+        playSound("click");
+        const panel = document.getElementById("projectInfoPanel");
+        const btn = document.getElementById("btnToggleProjectInfo");
+        const isHidden = panel.classList.toggle("hidden");
+        btn.textContent = isHidden ? "ℹ️ Información del Proyecto" : "🔼 Ocultar Información del Proyecto";
+      });
+
+      // Volver a portada desde registro o mini menú
+      document.getElementById("btnBackToHomeFromSetup").addEventListener("click", () => {
+        playSound("click");
+        showHomeView();
+      });
+
+      document.getElementById("btnGoHome").addEventListener("click", () => {
+        menuDropdown.classList.remove("open");
+        playSound("click");
+        showHomeView();
+      });
+
+      // Escuchar cambios en el campo edad
+      document.getElementById("playerAge").addEventListener("input", handleAgeInputChange);
+
+      // Tema nocturno y sonido
       document.getElementById("btnTheme").addEventListener("click", () => {
         appState.darkMode = !appState.darkMode;
         saveState();
@@ -1351,6 +1826,7 @@
         if (appState.soundEnabled) playSound("click");
       });
 
+      // Editar perfil
       document.getElementById("btnEditProfile").addEventListener("click", () => {
         menuDropdown.classList.remove("open");
         playSound("click");
@@ -1362,23 +1838,52 @@
         showGameView();
       });
 
+      // REINICIAR TODO EL JUEGO CON CONFIRMACIÓN
+      document.getElementById("btnResetAll").addEventListener("click", () => {
+        menuDropdown.classList.remove("open");
+        const confirmed = confirm(
+          "⚠️ ¿Estás seguro de que deseas REINICIAR TODO EL JUEGO?\n\nSe borrarán tu perfil, tus escritos, tus registros por día y todas tus medallas guardadas en este dispositivo. Esta acción no se puede deshacer."
+        );
+        if (!confirmed) return;
+
+        const keepDark = appState.darkMode;
+        const keepSound = appState.soundEnabled;
+        localStorage.removeItem(STORAGE_KEY);
+        appState = {
+          profile: null,
+          progress: {},
+          activeWorldIndex: 0,
+          darkMode: keepDark,
+          soundEnabled: keepSound
+        };
+        saveState();
+        playSound("error");
+        document.getElementById("playerForm").reset();
+        handleAgeInputChange();
+        showHomeView();
+      });
+
+      // Guardar formulario de explorador
       document.getElementById("playerForm").addEventListener("submit", (e) => {
         e.preventDefault();
         const name = document.getElementById("playerName").value.trim();
-        const age = document.getElementById("playerAge").value.trim();
-        const isMinor = document.getElementById("isMinor").value;
+        const ageNum = parseInt(document.getElementById("playerAge").value.trim(), 10);
         const colony = document.getElementById("playerColony").value.trim();
         const bio = document.getElementById("playerBio").value.trim();
 
-        if (!name || !age || !colony) return;
+        if (!name || isNaN(ageNum) || !colony) return;
+
+        const isMinor = ageNum <= 17;
+        const needsAccompaniment = isMinor ? "si" : document.getElementById("needsAccompaniment").value;
 
         appState.profile = {
           name,
-          age,
+          age: ageNum,
           isMinor,
+          needsAccompaniment,
           colony,
           bio,
-          updatedAt: new Date().toLocaleDateString("es-MX")
+          updatedAt: formatSpanishShortDate(new Date())
         };
         saveState();
         playSound("success");
@@ -1392,46 +1897,86 @@
       document.getElementById("btnSound").textContent = appState.soundEnabled ? "🔊 Sonido: ON" : "🔇 Sonido: OFF";
     }
 
-    function showSetupView(isEditing) {
-      document.getElementById("setupSection").classList.remove("hidden");
-      document.getElementById("gameSection").classList.add("hidden");
-
-      if (isEditing && appState.profile) {
-        document.getElementById("playerName").value = appState.profile.name || "";
-        document.getElementById("playerAge").value = appState.profile.age || "";
-        document.getElementById("isMinor").value = appState.profile.isMinor || "si";
-        document.getElementById("playerColony").value = appState.profile.colony || "";
-        document.getElementById("playerBio").value = appState.profile.bio || "";
-        document.getElementById("btnCancelEdit").classList.remove("hidden");
-      } else {
-        document.getElementById("btnCancelEdit").classList.add("hidden");
-      }
-    }
-
-    function showGameView() {
-      document.getElementById("setupSection").classList.add("hidden");
-      document.getElementById("gameSection").classList.remove("hidden");
-
-      document.getElementById("btnEditProfile").classList.remove("hidden");
-      document.getElementById("btnMenuWord").classList.remove("hidden");
-      document.getElementById("btnMenuExcel").classList.remove("hidden");
-
-      const p = appState.profile;
+    function updateSafetyBannerVisibility() {
       const banner = document.getElementById("minorSafetyBanner");
       const mainContainer = document.getElementById("mainContainer");
+      const p = appState.profile;
 
-      if (p.isMinor === "si") {
+      // Solo se muestra si existe perfil y su edad es <= 17 años (NO sale si edad > 17)
+      if (p && Number(p.age) <= 17) {
         banner.classList.add("visible");
         mainContainer.classList.remove("top-spacer");
       } else {
         banner.classList.remove("visible");
         mainContainer.classList.add("top-spacer");
       }
+    }
+
+    function showHomeView() {
+      document.getElementById("homeSection").classList.remove("hidden");
+      document.getElementById("setupSection").classList.add("hidden");
+      document.getElementById("gameSection").classList.add("hidden");
+
+      const hasProfile = !!(appState.profile && appState.profile.name);
+      document.getElementById("btnStartAdventure").textContent = hasProfile
+        ? `🚀 Continuar Aventura (${appState.profile.name})`
+        : "🚀 Iniciar Aventura";
+
+      toggleProfileMenuButtons(hasProfile);
+      updateSafetyBannerVisibility();
+    }
+
+    function showSetupView(isEditing) {
+      document.getElementById("homeSection").classList.add("hidden");
+      document.getElementById("setupSection").classList.remove("hidden");
+      document.getElementById("gameSection").classList.add("hidden");
+
+      if (isEditing && appState.profile) {
+        document.getElementById("playerName").value = appState.profile.name || "";
+        document.getElementById("playerAge").value = appState.profile.age || "";
+        handleAgeInputChange();
+        document.getElementById("needsAccompaniment").value = appState.profile.needsAccompaniment || "no";
+        document.getElementById("playerColony").value = appState.profile.colony || "";
+        document.getElementById("playerBio").value = appState.profile.bio || "";
+        document.getElementById("btnCancelEdit").classList.remove("hidden");
+      } else {
+        handleAgeInputChange();
+        document.getElementById("btnCancelEdit").classList.add("hidden");
+      }
+      updateSafetyBannerVisibility();
+    }
+
+    function toggleProfileMenuButtons(show) {
+      const ids = ["btnEditProfile", "btnMenuWordFull", "btnMenuWordWritten", "btnMenuExcelFull", "btnMenuExcelWritten"];
+      ids.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle("hidden", !show);
+      });
+    }
+
+    function showGameView() {
+      document.getElementById("homeSection").classList.add("hidden");
+      document.getElementById("setupSection").classList.add("hidden");
+      document.getElementById("gameSection").classList.remove("hidden");
+
+      toggleProfileMenuButtons(true);
+      updateSafetyBannerVisibility();
+
+      const p = appState.profile;
+      const ageNum = Number(p.age);
+      let accompText = "";
+      if (ageNum <= 17) {
+        accompText = "Menor de 18 años (Con acompañamiento adulto)";
+      } else {
+        accompText = p.needsAccompaniment === "si"
+          ? "Mayor de edad (Con acompañamiento)"
+          : "Mayor de edad (Sin acompañamiento)";
+      }
 
       document.getElementById("avatarInitial").textContent = p.name.charAt(0).toUpperCase();
       document.getElementById("displayPlayerName").textContent = `¡Hola, ${p.name}!`;
       document.getElementById("displayPlayerMeta").textContent =
-        `${p.age} años • Colonia: ${p.colony} • ${p.isMinor === "si" ? "Explorador(a) con Guía Adulta" : "Explorador(a) Independiente"}`;
+        `${p.age} años • Colonia: ${p.colony} • ${accompText}`;
       document.getElementById("displayPlayerBio").textContent =
         p.bio ? `"${p.bio}"` : "Meta: Explorar mi colonia, aprender habilidades nuevas y compartir en comunidad.";
 
@@ -1446,6 +1991,16 @@
       renderActiveWorld();
       updateProgressAndMedals();
       renderAlliedPlaces();
+
+      if (recentlyUnlockedTargetId) {
+        const targetEl = document.getElementById(recentlyUnlockedTargetId);
+        if (targetEl) {
+          setTimeout(() => {
+            targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          }, 120);
+        }
+        recentlyUnlockedTargetId = null;
+      }
     }
 
     function renderWorldsNav() {
@@ -1469,23 +2024,29 @@
 
     function renderVenueCard(world, worldDone) {
       const v = world.rewardVenue;
+      const cardId = `venue_card_${world.id}`;
+
       if (!worldDone) {
         return `
-          <div class="venue-unlock-card venue-locked">
+          <div id="${cardId}" class="venue-unlock-card venue-locked">
             <h4 style="font-size: 1.05rem; margin-bottom: 0.35rem;">🔒 Espacio Comunitario de este Nivel (Bloqueado)</h4>
             <p style="font-size: 0.9rem;">${escapeHtml(v.lockedHint)}</p>
           </div>
         `;
       }
 
-      const waText = encodeURIComponent(`¡Hola! Soy ${appState.profile.name} y completé el ${world.title} del juego Aventura en Mi Colonia. Me gustaría información para acudir por mi recompensa/actividad.`);
+      const isJustUnlocked = recentlyUnlockedTargetId === cardId;
+      const animClass = isJustUnlocked ? "just-unlocked-anim" : "";
+      const waText = encodeURIComponent(`¡Hola! Soy ${appState.profile.name} y completé el ${world.title} del Proyecto Comunitario Aventura en Mi Colonia. Me gustaría información para acudir por mi recompensa/actividad.`);
       const waLink = `https://wa.me/${v.whatsappNumber}?text=${waText}`;
 
       return `
-        <div class="venue-unlock-card venue-unlocked">
-          <h4 style="font-size: 1.15rem; margin-bottom: 0.35rem;">🔓 ¡ESPACIO COMUNITARIO DESBLOQUEADO!</h4>
-          <p style="font-size: 0.92rem; margin-bottom: 0.5rem;">¡Felicidades! Has completado todos los retos de <strong>${escapeHtml(world.title)}</strong>. Aquí tienes los datos oficiales para recoger tu recompensa de nivel:</p>
-          <div class="venue-details-grid">
+        <div id="${cardId}" class="venue-unlock-card venue-unlocked ${animClass}">
+          <div class="reveal-step-1">
+            <h4 style="font-size: 1.18rem; margin-bottom: 0.35rem;">🔓 ¡ESPACIO COMUNITARIO DESBLOQUEADO!</h4>
+            <p style="font-size: 0.92rem; margin-bottom: 0.5rem;">¡Felicidades! Has completado todos los retos de <strong>${escapeHtml(world.title)}</strong>. Aquí tienes los datos oficiales para recoger tu recompensa de nivel:</p>
+          </div>
+          <div class="venue-details-grid reveal-step-2">
             <div>
               <strong>🏛️ Nombre del Lugar:</strong><br />
               <span>${escapeHtml(v.placeName)}</span>
@@ -1503,9 +2064,11 @@
               <span>${escapeHtml(v.prizeDescription)}</span>
             </div>
           </div>
-          <a href="${waLink}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
-            💬 Enviar mensaje por WhatsApp (${escapeHtml(v.whatsappDisplay)})
-          </a>
+          <div class="reveal-step-3">
+            <a href="${waLink}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+              💬 Enviar mensaje por WhatsApp (${escapeHtml(v.whatsappDisplay)})
+            </a>
+          </div>
         </div>
       `;
     }
@@ -1534,6 +2097,7 @@
 
         html += `
           <article class="challenge-card ${isDone ? "done" : ""}" id="card_${level.id}">
+            ${isDone ? `<div class="locked-notice">🔒 Respuesta protegida — desmarca la palomita inferior si deseas editar o borrar lo escrito</div>` : ""}
             <div class="challenge-header">
               <div class="challenge-title">${level.title}</div>
               <span class="badge-type ${level.badgeClass}">${level.category}</span>
@@ -1544,17 +2108,23 @@
             <div class="tip-box">${level.tip}</div>
 
             <div class="task-inputs">
-              ${renderLevelInputs(level, saved)}
+              ${renderLevelInputs(level, saved, isDone)}
             </div>
 
             <div class="confirm-check-area">
               <label class="check-label">
                 <input type="checkbox" ${isDone ? "checked" : ""} onchange="toggleLevelComplete('${level.id}', this.checked)" />
-                <span>¡Listo! Ya cumplí este reto en la vida real y guardé mi respuesta</span>
+                <span>¡Listo! Ya cumplí este reto y guardé mi respuesta</span>
               </label>
-              <span class="status-stamp ${isDone ? "completed" : ""}">
-                ${isDone ? `✅ Completado (${saved.completedAt || "Guardado"})` : "⏳ Pendiente"}
-              </span>
+
+              <div class="challenge-actions-right">
+                <span class="status-stamp ${isDone ? "completed" : ""}">
+                  ${isDone ? `✅ Completado (${saved.completedAt || "Guardado"})` : "⏳ Pendiente"}
+                </span>
+                <button type="button" class="btn btn-danger-outline btn-sm" onclick="resetSingleLevel('${level.id}')" title="Borrar progreso de este sub-nivel">
+                  🔄 Reiniciar sub-nivel
+                </button>
+              </div>
             </div>
           </article>
         `;
@@ -1564,14 +2134,17 @@
       container.innerHTML = html;
     }
 
-    function renderLevelInputs(level, saved) {
+    function renderLevelInputs(level, saved, isDone) {
       let inputHtml = "";
+      const roAttr = isDone ? "readonly" : "";
+      const disAttr = isDone ? "disabled" : "";
 
       if (level.type === "text") {
         inputHtml += `
           <div class="form-group">
             <label>${level.promptLabel}</label>
             <textarea
+              ${roAttr}
               placeholder="${level.placeholder || "Escribe aquí tu experiencia..."}"
               oninput="updateLevelField('${level.id}', 'text', this.value)"
             >${escapeHtml(saved.text || "")}</textarea>
@@ -1584,18 +2157,18 @@
           <div class="counter-row">
             <div class="form-group">
               <label>${level.counter1Label}</label>
-              <input type="number" min="0" placeholder="0" value="${escapeHtml(saved.count1 || "")}"
+              <input type="number" min="0" ${roAttr} placeholder="0" value="${escapeHtml(saved.count1 || "")}"
                 oninput="updateLevelField('${level.id}', 'count1', this.value)" />
             </div>
             <div class="form-group">
               <label>${level.counter2Label}</label>
-              <input type="number" min="0" placeholder="0" value="${escapeHtml(saved.count2 || "")}"
+              <input type="number" min="0" ${roAttr} placeholder="0" value="${escapeHtml(saved.count2 || "")}"
                 oninput="updateLevelField('${level.id}', 'count2', this.value)" />
             </div>
           </div>
           <div class="form-group">
             <label>${level.notesLabel}</label>
-            <textarea placeholder="Escribe tus observaciones del recorrido..."
+            <textarea ${roAttr} placeholder="Escribe tus observaciones del recorrido..."
               oninput="updateLevelField('${level.id}', 'text', this.value)"
             >${escapeHtml(saved.text || "")}</textarea>
           </div>
@@ -1608,7 +2181,7 @@
           const checked = saved.selectedOption === idx ? "checked" : "";
           inputHtml += `
             <label class="quiz-option">
-              <input type="radio" name="quiz_${level.id}" ${checked}
+              <input type="radio" name="quiz_${level.id}" ${checked} ${disAttr}
                 onchange="updateLevelField('${level.id}', 'selectedOption', ${idx})" />
               <span>${opt}</span>
             </label>
@@ -1624,12 +2197,94 @@
           const checked = checks[idx] ? "checked" : "";
           inputHtml += `
             <label class="quiz-option">
-              <input type="checkbox" ${checked}
+              <input type="checkbox" ${checked} ${disAttr}
                 onchange="updateChecklist('${level.id}', ${idx}, this.checked)" />
               <span>${item}</span>
             </label>
           `;
         });
+        inputHtml += `</div>`;
+      }
+
+      if (level.type === "daily_log") {
+        const entries = Array.isArray(saved.dailyEntries) ? saved.dailyEntries : [];
+        const req = level.daysRequired || 0;
+        const todayISO = getTodayISO();
+        const alreadyLoggedToday = entries.some((e) => e.dateISO === todayISO);
+        const reachedFixedGoal = req > 0 && entries.length >= req;
+        const hasChecklist = Array.isArray(level.dailyChecklistItems) && level.dailyChecklistItems.length > 0;
+
+        const goalLabel = req > 0
+          ? `Meta: ${entries.length} de ${req} días completados`
+          : `Modalidad Días Indefinidos: ${entries.length} día(s) registrado(s)`;
+
+        inputHtml += `
+          <div class="daily-tracker-box">
+            <div class="daily-header-bar">
+              <strong>📆 Bitácora Diaria en Tiempo Real</strong>
+              <span class="pill">${goalLabel}</span>
+            </div>
+        `;
+
+        if (entries.length > 0) {
+          entries.forEach((entry, idx) => {
+            inputHtml += `
+              <div class="day-entry-item">
+                <div class="day-entry-meta">✅ Día ${idx + 1} — Registrado el ${escapeHtml(entry.dateDisplay)}</div>
+                ${entry.checklistCompleted ? `<div style="font-size: 0.8rem; color: var(--success); font-weight: 700; margin-bottom: 0.2rem;">✔ Hábitos diarios cumplidos</div>` : ""}
+                <div style="font-size: 0.92rem;">${escapeHtml(entry.text)}</div>
+              </div>
+            `;
+          });
+        } else {
+          inputHtml += `<p style="font-size: 0.88rem; color: var(--text-muted);">Aún no hay días registrados. ¡Comienza hoy con el <strong>Día 1</strong>!</p>`;
+        }
+
+        if (!isDone) {
+          if (reachedFixedGoal) {
+            inputHtml += `
+              <div style="background: rgba(22,163,74,0.12); color: var(--success); padding: 0.7rem; border-radius: 10px; font-weight: 700; font-size: 0.9rem;">
+                🎉 ¡Has completado los ${req} días requeridos! Ya puedes marcar la palomita de abajo para cerrar el reto.
+              </div>
+            `;
+          } else if (level.strictRealDate && alreadyLoggedToday) {
+            inputHtml += `
+              <div style="background: rgba(245,158,11,0.15); color: var(--text-main); padding: 0.75rem; border-radius: 10px; font-size: 0.88rem;">
+                ⏳ <strong>¡Excelente trabajo por hoy (${formatSpanishShortDate(new Date())})!</strong> Ya guardaste el registro del <strong>Día ${entries.length}</strong>. Vuelve mañana en tiempo real para desbloquear y registrar el <strong>Día ${entries.length + 1}</strong>.
+              </div>
+            `;
+          } else {
+            const nextDayNum = entries.length + 1;
+            inputHtml += `
+              <div class="form-group" style="margin-top: 0.3rem;">
+                <label>✍️ Registro del Día ${nextDayNum} (Fecha real de hoy: ${formatSpanishShortDate(new Date())}):</label>
+            `;
+
+            if (hasChecklist) {
+              inputHtml += `<div class="quiz-options" style="margin-bottom: 0.5rem;">`;
+              level.dailyChecklistItems.forEach((cItem, cIdx) => {
+                inputHtml += `
+                  <label class="quiz-option">
+                    <input type="checkbox" class="daily_chk_${level.id}" data-idx="${cIdx}" />
+                    <span>${escapeHtml(cItem)}</span>
+                  </label>
+                `;
+              });
+              inputHtml += `</div>`;
+            }
+
+            inputHtml += `
+                <textarea id="daily_draft_${level.id}" placeholder="${level.placeholder || "Escribe lo que hiciste hoy..."}"></textarea>
+                <div>
+                  <button type="button" class="btn btn-secondary" onclick="addDailyEntry('${level.id}')">
+                    💾 Guardar Día ${nextDayNum} con Fecha de Hoy
+                  </button>
+                </div>
+              </div>
+            `;
+          }
+        }
+
         inputHtml += `</div>`;
       }
 
@@ -1639,7 +2294,7 @@
             <label style="font-weight: 800; color: var(--purple); display: block; margin-bottom: 0.35rem;">
               🔑 Clave Secreta del Espacio Comunitario (Obligatoria para validar este nivel):
             </label>
-            <input type="text" placeholder="Escribe la clave que te dieron en el lugar..."
+            <input type="text" ${roAttr} placeholder="Escribe la clave que te dieron en el lugar..."
               value="${escapeHtml(saved.passwordInput || "")}"
               oninput="updateLevelField('${level.id}', 'passwordInput', this.value)" />
           </div>
@@ -1650,12 +2305,12 @@
     }
 
     /* ==========================================================================
-       ACTUALIZACIÓN Y VALIDACIÓN DE RETOS
+       ACTUALIZACIÓN DE CAMPOS, REINICIO DE SUB-NIVEL Y VALIDACIÓN DE PALOMITA
        ========================================================================== */
     function findLevelById(levelId) {
       for (const w of GAME_CONFIG.worlds) {
         for (const l of w.levels) {
-          if (l.id === levelId) return l;
+          if (l.id === levelId) return { world: w, level: l };
         }
       }
       return null;
@@ -1663,12 +2318,14 @@
 
     function updateLevelField(levelId, field, value) {
       if (!appState.progress[levelId]) appState.progress[levelId] = {};
+      if (appState.progress[levelId].completed) return;
       appState.progress[levelId][field] = value;
       saveState();
     }
 
     function updateChecklist(levelId, index, checked) {
       if (!appState.progress[levelId]) appState.progress[levelId] = {};
+      if (appState.progress[levelId].completed) return;
       if (!Array.isArray(appState.progress[levelId].checks)) {
         appState.progress[levelId].checks = [];
       }
@@ -1677,20 +2334,91 @@
       playSound("click");
     }
 
+    function resetSingleLevel(levelId) {
+      const found = findLevelById(levelId);
+      if (!found) return;
+      const ok = confirm(
+        `🔄 ¿Estás seguro de que deseas reiniciar "${found.level.title}"?\n\nSe borrarán únicamente las respuestas y días registrados en este sub-nivel.`
+      );
+      if (!ok) return;
+
+      delete appState.progress[levelId];
+      saveState();
+      playSound("error");
+      renderAll();
+    }
+
+    function addDailyEntry(levelId) {
+      const found = findLevelById(levelId);
+      if (!found) return;
+      const { level } = found;
+
+      if (!appState.progress[levelId]) appState.progress[levelId] = {};
+      const saved = appState.progress[levelId];
+      if (saved.completed) return;
+
+      if (!Array.isArray(saved.dailyEntries)) {
+        saved.dailyEntries = [];
+      }
+
+      const todayISO = getTodayISO();
+      if (level.strictRealDate && saved.dailyEntries.some((e) => e.dateISO === todayISO)) {
+        alert("📅 Ya registraste tu actividad del día de hoy. Regresa mañana para registrar el siguiente día.");
+        playSound("error");
+        return;
+      }
+
+      const hasChecklist = Array.isArray(level.dailyChecklistItems) && level.dailyChecklistItems.length > 0;
+      if (hasChecklist) {
+        const boxes = document.querySelectorAll(`.daily_chk_${levelId}`);
+        const allChecked = Array.from(boxes).every((b) => b.checked);
+        if (!allChecked) {
+          alert("✅ Marca primero todos los hábitos diarios de hoy antes de guardar el registro del día.");
+          playSound("error");
+          return;
+        }
+      }
+
+      const draftEl = document.getElementById(`daily_draft_${levelId}`);
+      const text = draftEl ? draftEl.value.trim() : "";
+
+      if (text.length < 6) {
+        alert("✍️ Escribe al menos una frase sobre lo que hiciste o leíste hoy antes de guardar el día.");
+        playSound("error");
+        return;
+      }
+
+      saved.dailyEntries.push({
+        dayNumber: saved.dailyEntries.length + 1,
+        dateISO: todayISO,
+        dateDisplay: formatSpanishShortDate(new Date()),
+        checklistCompleted: hasChecklist,
+        text
+      });
+
+      saveState();
+      playSound("success");
+      renderAll();
+    }
+
     function toggleLevelComplete(levelId, wantComplete) {
-      const level = findLevelById(levelId);
-      if (!level) return;
+      const found = findLevelById(levelId);
+      if (!found) return;
+      const { world, level } = found;
 
       if (!appState.progress[levelId]) appState.progress[levelId] = {};
       const saved = appState.progress[levelId];
 
+      // Si desmarca la palomita, desbloquear edición
       if (!wantComplete) {
         saved.completed = false;
         saveState();
+        playSound("click");
         renderAll();
         return;
       }
 
+      // 1. Validar que el sub-nivel ya cumpla los requisitos antes de preguntar confirmación
       if (level.type === "text") {
         if (!saved.text || saved.text.trim().length < 8) {
           alert("✍️ Antes de marcar la palomita, escribe lo que aprendiste, investigaste o creaste en el cuadro de texto.");
@@ -1735,6 +2463,23 @@
         }
       }
 
+      if (level.type === "daily_log") {
+        const entries = Array.isArray(saved.dailyEntries) ? saved.dailyEntries : [];
+        const req = level.daysRequired || 0;
+        if (req > 0 && entries.length < req) {
+          alert(`📆 Este reto requiere completar ${req} días distintos en tiempo real. Llevas ${entries.length} de ${req} días registrados.`);
+          playSound("error");
+          renderActiveWorld();
+          return;
+        }
+        if (req === 0 && entries.length < 1) {
+          alert("📆 Registra al menos el Día 1 en tu bitácora diaria antes de marcar este reto como completado.");
+          playSound("error");
+          renderActiveWorld();
+          return;
+        }
+      }
+
       if (level.requirePassword) {
         const userPass = (saved.passwordInput || "").trim().toLowerCase();
         const expectedPass = (level.password || "").trim().toLowerCase();
@@ -1746,10 +2491,35 @@
         }
       }
 
+      // 2. Preguntar si está seguro antes de marcar como terminado
+      const confirmFinish = confirm(
+        `✅ ¿Estás seguro de que deseas marcar "${level.title}" como COMPLETADO?\n\nAl confirmar, tu respuesta quedará protegida para que no se borre por accidente.`
+      );
+      if (!confirmFinish) {
+        renderActiveWorld();
+        return;
+      }
+
+      const wasWorldDoneBefore = isWorldCompleted(world);
+      const wasGlobalDoneBefore = getGlobalStats().allCompleted;
+
       saved.completed = true;
-      saved.completedAt = new Date().toLocaleDateString("es-MX");
+      saved.completedAt = formatSpanishShortDate(new Date());
       saveState();
-      playSound("success");
+
+      const isWorldDoneNow = isWorldCompleted(world);
+      const isGlobalDoneNow = getGlobalStats().allCompleted;
+
+      if (!wasGlobalDoneBefore && isGlobalDoneNow) {
+        recentlyUnlockedTargetId = "grandPrizeBox";
+        playSound("unlock");
+      } else if (!wasWorldDoneBefore && isWorldDoneNow) {
+        recentlyUnlockedTargetId = `venue_card_${world.id}`;
+        playSound("unlock");
+      } else {
+        playSound("success");
+      }
+
       renderAll();
     }
 
@@ -1804,14 +2574,13 @@
         medalsGrid.appendChild(div);
       });
 
-      // Renderizar tarjeta del ÚLTIMO LUGAR DE ENTREGA DE PREMIO (requiere 100% de todos los retos de todos los niveles)
       const grandContainer = document.getElementById("grandPrizeContainer");
       const gv = GAME_CONFIG.finalGrandVenue;
       const remaining = totalLevels - completedLevels;
 
       if (!allCompleted) {
         grandContainer.innerHTML = `
-          <div class="grand-prize-locked">
+          <div id="grandPrizeBox" class="grand-prize-locked">
             <div style="font-size: 2.2rem; margin-bottom: 0.3rem;">🔒🏆🔒</div>
             <h4 style="font-size: 1.15rem; margin-bottom: 0.4rem;">ÚLTIMO LUGAR DE ENTREGA DEL GRAN PREMIO FINAL (BLOQUEADO)</h4>
             <p style="font-size: 0.92rem; max-width: 680px; margin: 0 auto 0.5rem;">${escapeHtml(gv.lockedHint)}</p>
@@ -1821,15 +2590,19 @@
           </div>
         `;
       } else {
-        const waText = encodeURIComponent(`¡Hola! Soy ${appState.profile.name} y completé el 100% de TODOS los retos y niveles de Aventura en Mi Colonia. Quiero acudir por mi Gran Premio Final.`);
+        const isJustUnlocked = recentlyUnlockedTargetId === "grandPrizeBox";
+        const animClass = isJustUnlocked ? "just-unlocked-anim" : "";
+        const waText = encodeURIComponent(`¡Hola! Soy ${appState.profile.name} y completé el 100% de TODOS los retos y niveles del Proyecto Comunitario Aventura en Mi Colonia. Quiero acudir por mi Gran Premio Final.`);
         const waLink = `https://wa.me/${gv.whatsappNumber}?text=${waText}`;
 
         grandContainer.innerHTML = `
-          <div class="grand-prize-unlocked">
-            <h4 style="font-size: 1.25rem; margin-bottom: 0.45rem;">🏆🔓 ¡SEDE DEL GRAN PREMIO FINAL DESBLOQUEADA!</h4>
-            <p style="margin-bottom: 0.65rem;"><strong>Explorador(a):</strong> ${escapeHtml(appState.profile.name)} (${escapeHtml(appState.profile.age)} años) — <strong>Colonia:</strong> ${escapeHtml(appState.profile.colony)}</p>
-            <p style="margin-bottom: 0.85rem;">${escapeHtml(gv.rewardMessage)}</p>
-            <div class="venue-details-grid">
+          <div id="grandPrizeBox" class="grand-prize-unlocked ${animClass}">
+            <div class="reveal-step-1">
+              <h4 style="font-size: 1.25rem; margin-bottom: 0.45rem;">🏆🔓 ¡SEDE DEL GRAN PREMIO FINAL DESBLOQUEADA!</h4>
+              <p style="margin-bottom: 0.65rem;"><strong>Explorador(a):</strong> ${escapeHtml(appState.profile.name)} (${escapeHtml(appState.profile.age)} años) — <strong>Colonia:</strong> ${escapeHtml(appState.profile.colony)}</p>
+              <p style="margin-bottom: 0.85rem;">${escapeHtml(gv.rewardMessage)}</p>
+            </div>
+            <div class="venue-details-grid reveal-step-2">
               <div>
                 <strong>🏛️ Sede Principal de Premiación:</strong><br />
                 <span>${escapeHtml(gv.placeName)}</span>
@@ -1847,9 +2620,11 @@
                 <span>${escapeHtml(gv.prizeTitle)}</span>
               </div>
             </div>
-            <a href="${waLink}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" style="margin-top: 0.4rem;">
-              💬 Reclamar Gran Premio por WhatsApp (${escapeHtml(gv.whatsappDisplay)})
-            </a>
+            <div class="reveal-step-3">
+              <a href="${waLink}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" style="margin-top: 0.4rem;">
+                💬 Reclamar Gran Premio por WhatsApp (${escapeHtml(gv.whatsappDisplay)})
+              </a>
+            </div>
           </div>
         `;
       }
@@ -1864,7 +2639,7 @@
         const v = world.rewardVenue;
 
         if (unlocked) {
-          const waText = encodeURIComponent(`¡Hola! Soy ${appState.profile.name} y completé el ${world.title} en Aventura en Mi Colonia.`);
+          const waText = encodeURIComponent(`¡Hola! Soy ${appState.profile.name} y completé el ${world.title} en Proyecto Comunitario.`);
           const waLink = `https://wa.me/${v.whatsappNumber}?text=${waText}`;
           html += `
             <div class="medal-item unlocked" style="text-align: left; border-color: var(--success);">
@@ -1893,152 +2668,188 @@
     }
 
     /* ==========================================================================
-       EXPORTACIÓN A WORD (.doc) Y EXCEL (.xls) LISTOS PARA IMPRIMIR
+       DETECCIÓN DE CONTENIDO ESCRITO Y EXPORTACIÓN COMPACTA A WORD Y EXCEL
        ========================================================================== */
+    function hasLevelUserContent(level, saved) {
+      if (!saved) return false;
+      if (saved.completed) return true;
+      if (level.type === "text" && saved.text && saved.text.trim().length > 0) return true;
+      if (level.type === "counter" && ((saved.count1 !== undefined && saved.count1 !== "") || (saved.count2 !== undefined && saved.count2 !== "") || (saved.text && saved.text.trim().length > 0))) return true;
+      if (level.type === "quiz" && saved.selectedOption !== undefined && saved.selectedOption !== null) return true;
+      if (level.type === "checklist" && Array.isArray(saved.checks) && saved.checks.some(Boolean)) return true;
+      if (level.type === "daily_log" && Array.isArray(saved.dailyEntries) && saved.dailyEntries.length > 0) return true;
+      if (saved.passwordInput && saved.passwordInput.trim().length > 0) return true;
+      return false;
+    }
+
     function getFormattedResponseText(level, saved) {
-      if (!saved) return "Sin respuesta registrada aún.";
+      if (!saved) return "Sin respuesta registrada.";
       if (level.type === "text") {
-        return saved.text || "Sin respuesta escrita.";
+        return saved.text ? saved.text.trim() : "Sin respuesta escrita.";
       }
       if (level.type === "counter") {
-        return `${level.counter1Label}: ${saved.count1 || 0} | ${level.counter2Label}: ${saved.count2 || 0}. Notas: ${saved.text || "Ninguna"}`;
+        return `Verduras/Frutas: ${saved.count1 || 0} | Tortillerías: ${saved.count2 || 0}. Obs: ${saved.text ? saved.text.trim() : "Ninguna"}`;
       }
       if (level.type === "quiz") {
-        return saved.selectedOption !== undefined
-          ? `Respuesta elegida: ${level.options[saved.selectedOption]}`
+        return saved.selectedOption !== undefined && saved.selectedOption !== null
+          ? `Opción elegida: ${level.options[saved.selectedOption]}`
           : "Sin respuesta seleccionada.";
       }
       if (level.type === "checklist") {
         return level.checklistItems
           .map((item, i) => `${saved.checks && saved.checks[i] ? "[✔]" : "[ ]"} ${item}`)
-          .join(" ; ");
+          .join(" | ");
+      }
+      if (level.type === "daily_log") {
+        const entries = Array.isArray(saved.dailyEntries) ? saved.dailyEntries : [];
+        if (entries.length === 0) return "Sin días registrados.";
+        return entries
+          .map((e, i) => `Día ${i + 1} (${e.dateDisplay})${e.checklistCompleted ? " [Hábitos ✔]" : ""}: ${e.text}`)
+          .join(" // ");
       }
       return "";
     }
 
-    function exportToWord() {
+    function resolveExportScope(explicitScope) {
+      if (explicitScope === "all" || explicitScope === "written") return explicitScope;
+      const sel = document.getElementById("exportScopeSelect");
+      return sel ? sel.value : "all";
+    }
+
+    // WORD COMPACTO (PARA OCUPAR MUY POCAS HOJAS AL IMPRIMIR)
+    function exportToWord(explicitScope) {
       playSound("click");
+      const scope = resolveExportScope(explicitScope);
       const p = appState.profile;
       const { allCompleted } = getGlobalStats();
       const gv = GAME_CONFIG.finalGrandVenue;
+
+      const accompLabel = Number(p.age) <= 17
+        ? "Menor de 18 (Con adulto)"
+        : (p.needsAccompaniment === "si" ? "Con acompañamiento" : "Sin acompañamiento");
+
+      let bodyRows = "";
+      let totalExported = 0;
+
+      GAME_CONFIG.worlds.forEach((world) => {
+        const levelsToExport = world.levels.filter((lvl) => {
+          if (scope === "all") return true;
+          return hasLevelUserContent(lvl, appState.progress[lvl.id]);
+        });
+
+        if (levelsToExport.length === 0) return;
+
+        const worldDone = isWorldCompleted(world);
+        const v = world.rewardVenue;
+        const venueLine = worldDone
+          ? `🔓 Lugar desbloqueado: ${v.placeName} (${v.address} | WhatsApp: ${v.whatsappDisplay})`
+          : `🔒 Espacio comunitario bloqueado hasta completar nivel`;
+
+        bodyRows += `
+          <div class="world-block">
+            <div class="world-title">${world.icon} ${escapeHtml(world.title)} — <span class="venue-inline">${escapeHtml(venueLine)}</span></div>
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:26%;">Sub-nivel / Lugar</th>
+                  <th style="width:58%;">Respuesta / Evidencia Escrita</th>
+                  <th style="width:16%;">Estado</th>
+                </tr>
+              </thead>
+              <tbody>
+        `;
+
+        levelsToExport.forEach((level) => {
+          totalExported++;
+          const saved = appState.progress[level.id] || {};
+          const responseText = getFormattedResponseText(level, saved);
+          const statusLabel = saved.completed
+            ? `✔ Listo (${saved.completedAt || ""})`
+            : "⏳ En curso";
+
+          bodyRows += `
+            <tr>
+              <td><strong>${escapeHtml(level.title)}</strong><br/><span class="muted">${escapeHtml(level.place)}</span></td>
+              <td>${escapeHtml(responseText)}</td>
+              <td class="${saved.completed ? "ok" : "pend"}">${statusLabel}</td>
+            </tr>
+          `;
+        });
+
+        bodyRows += `</tbody></table></div>`;
+      });
+
+      if (scope === "written" && totalExported === 0) {
+        alert("📝 Aún no has escrito o registrado respuestas para descargar en modo 'Solo lo escrito'.");
+        return;
+      }
 
       let content = `
         <html xmlns:o='urn:schemas-microsoft-com:office:office'
               xmlns:w='urn:schemas-microsoft-com:office:word'
               xmlns='http://www.w3.org/TR/REC-html40'>
-        <head><meta charset='utf-8'><title>Diario de Exploración - ${escapeHtml(p.name)}</title>
+        <head><meta charset='utf-8'><title>Diario Compacto - ${escapeHtml(p.name)}</title>
         <style>
-          body { font-family: Arial, sans-serif; color: #1e293b; line-height: 1.5; }
-          h1 { color: #ff6b35; text-align: center; border-bottom: 2px solid #ff6b35; padding-bottom: 8px; }
-          h2 { color: #7209b7; background: #f3e8ff; padding: 6px 10px; margin-top: 20px; }
-          .profile-box { border: 2px solid #00a896; background: #f0fdfa; padding: 12px; margin-bottom: 18px; }
-          .venue-box { border: 2px solid #16a34a; background: #ecfdf5; padding: 10px; margin-bottom: 12px; }
-          .grand-box { border: 3px solid #f59e0b; background: #fffbeb; padding: 14px; margin-top: 20px; }
-          .mission-box { border: 1px solid #cbd5e1; padding: 10px; margin-bottom: 12px; page-break-inside: avoid; }
-          .status-ok { color: #16a34a; font-weight: bold; }
-          .status-pending { color: #d97706; font-weight: bold; }
-          .footer-note { margin-top: 25px; text-align: center; font-size: 11px; color: #64748b; }
+          @page { size: letter; margin: 1.1cm 1.2cm; }
+          body { font-family: Arial, sans-serif; font-size: 9pt; color: #1e293b; line-height: 1.28; margin: 0; }
+          h1 { font-size: 13pt; color: #ff6b35; text-align: center; margin: 0 0 6px 0; border-bottom: 1.5px solid #ff6b35; padding-bottom: 3px; }
+          .meta-bar { background: #f0fdfa; border: 1px solid #00a896; padding: 5px 8px; margin-bottom: 8px; font-size: 8.5pt; }
+          .world-block { margin-bottom: 8px; page-break-inside: avoid; }
+          .world-title { background: #f3e8ff; color: #581c87; font-weight: bold; padding: 3px 6px; font-size: 9.2pt; border: 1px solid #d8b4fe; border-bottom: none; }
+          .venue-inline { font-weight: normal; font-size: 8pt; color: #065f46; }
+          table { width: 100%; border-collapse: collapse; font-size: 8.4pt; }
+          th, td { border: 1px solid #cbd5e1; padding: 3.5px 5px; vertical-align: top; text-align: left; }
+          th { background: #f8fafc; font-weight: bold; }
+          .muted { color: #64748b; font-size: 7.6pt; }
+          .ok { color: #16a34a; font-weight: bold; }
+          .pend { color: #b45309; }
+          .grand-compact { border: 1.5px solid #f59e0b; background: #fffbeb; padding: 6px 8px; margin-top: 8px; font-size: 8.5pt; }
+          .foot { text-align: center; font-size: 7.5pt; color: #64748b; margin-top: 8px; }
         </style>
         </head><body>
-        <h1>🧭 DIARIO OFICIAL DE EXPLORACIÓN COMUNITARIA</h1>
-        <div class="profile-box">
-          <p><strong>Explorador(a):</strong> ${escapeHtml(p.name)} &nbsp;&nbsp;|&nbsp;&nbsp; <strong>Edad:</strong> ${escapeHtml(p.age)} años</p>
-          <p><strong>Colonia / Comunidad:</strong> ${escapeHtml(p.colony)} &nbsp;&nbsp;|&nbsp;&nbsp; <strong>Modalidad:</strong> ${p.isMinor === "si" ? "Menor de edad (Con acompañamiento adulto)" : "Independiente"}</p>
-          <p><strong>Sobre mí y mis metas:</strong> ${escapeHtml(p.bio || "Aprender y explorar mi comunidad.")}</p>
+        <h1>🧭 PROYECTO COMUNITARIO — BITÁCORA DE EXPLORACIÓN (${scope === "written" ? "SOLO LO ESCRITO" : "COMPLETA"})</h1>
+        <div class="meta-bar">
+          <strong>Explorador(a):</strong> ${escapeHtml(p.name)} (${escapeHtml(p.age)} años) &nbsp;|&nbsp;
+          <strong>Colonia:</strong> ${escapeHtml(p.colony)} &nbsp;|&nbsp;
+          <strong>Modalidad:</strong> ${escapeHtml(accompLabel)}<br/>
+          <strong>Meta / Perfil:</strong> ${escapeHtml(p.bio || "Explorar y aprender en comunidad.")}
         </div>
+        ${bodyRows}
       `;
-
-      GAME_CONFIG.worlds.forEach((world) => {
-        const worldDone = isWorldCompleted(world);
-        const v = world.rewardVenue;
-        content += `<h2>${world.icon} ${escapeHtml(world.title)}</h2>`;
-
-        if (worldDone) {
-          content += `
-            <div class="venue-box">
-              <p><strong>🔓 ESPACIO COMUNITARIO DESBLOQUEADO:</strong> ${escapeHtml(v.placeName)}</p>
-              <p><strong>Dirección:</strong> ${escapeHtml(v.address)} | <strong>WhatsApp:</strong> ${escapeHtml(v.whatsappDisplay)}</p>
-              <p><strong>Recompensa:</strong> ${escapeHtml(v.prizeDescription)}</p>
-            </div>
-          `;
-        } else {
-          content += `<p><em>Espacio comunitario de este nivel aún bloqueado (completa todos los sub-niveles para revelarlo).</em></p>`;
-        }
-
-        world.levels.forEach((level) => {
-          const saved = appState.progress[level.id] || {};
-          const responseText = getFormattedResponseText(level, saved);
-          content += `
-            <div class="mission-box">
-              <p><strong>${escapeHtml(level.title)}</strong> (${escapeHtml(level.category)})</p>
-              <p><em>Lugar:</em> ${escapeHtml(level.place)}</p>
-              <p><strong>Evidencia / Respuesta:</strong> ${escapeHtml(responseText)}</p>
-              ${level.requirePassword ? `<p><strong>Clave de Espacio Comunitario:</strong> ${saved.completed ? "Validada ✔" : "Pendiente"}</p>` : ""}
-              <p>Estado: <span class="${saved.completed ? "status-ok" : "status-pending"}">
-                ${saved.completed ? `✔ COMPLETADO (${saved.completedAt || ""})` : "⏳ PENDIENTE"}
-              </span></p>
-            </div>
-          `;
-        });
-      });
 
       if (allCompleted) {
         content += `
-          <div class="grand-box">
-            <h3>🏆 SEDE DEL GRAN PREMIO FINAL DESBLOQUEADA (100% COMPLETADO)</h3>
-            <p><strong>Lugar:</strong> ${escapeHtml(gv.placeName)}</p>
-            <p><strong>Dirección:</strong> ${escapeHtml(gv.address)}</p>
-            <p><strong>WhatsApp:</strong> ${escapeHtml(gv.whatsappDisplay)}</p>
-            <p><strong>Premio Final:</strong> ${escapeHtml(gv.prizeTitle)}</p>
+          <div class="grand-compact">
+            <strong>🏆 SEDE DEL GRAN PREMIO FINAL DESBLOQUEADA:</strong> ${escapeHtml(gv.placeName)} —
+            <strong>Dir:</strong> ${escapeHtml(gv.address)} — <strong>WhatsApp:</strong> ${escapeHtml(gv.whatsappDisplay)} —
+            <strong>Premio:</strong> ${escapeHtml(gv.prizeTitle)}
           </div>
         `;
       }
 
       content += `
-        <div class="footer-note">
-          Documento generado localmente desde Aventura en Mi Colonia • © 2026 Mandrágora Entrópica
-        </div>
+        <div class="foot">Proyecto Comunitario • Aventura en Mi Colonia • © 2026 Mandrágora Entrópica</div>
         </body></html>
       `;
 
-      downloadBlob(content, `Diario_Exploracion_${p.name.replace(/\s+/g, "_")}.doc`, "application/msword");
+      const suffix = scope === "written" ? "SoloEscrito" : "Completo";
+      downloadBlob(content, `Diario_${suffix}_${p.name.replace(/\s+/g, "_")}.doc`, "application/msword");
     }
 
-    function exportToExcel() {
+    // EXCEL (COMPLETO O SOLO LO ESCRITO)
+    function exportToExcel(explicitScope) {
       playSound("click");
+      const scope = resolveExportScope(explicitScope);
       const p = appState.profile;
       const { allCompleted } = getGlobalStats();
       const gv = GAME_CONFIG.finalGrandVenue;
 
-      let tableHtml = `
-        <html xmlns:o="urn:schemas-microsoft-com:office:office"
-              xmlns:x="urn:schemas-microsoft-com:office:excel"
-              xmlns="http://www.w3.org/TR/REC-html40">
-        <head><meta charset="UTF-8"></head><body>
-        <table border="1" style="border-collapse: collapse; font-family: Arial, sans-serif;">
-          <tr>
-            <th colspan="7" style="background:#ff6b35; color:#ffffff; font-size:16px; padding:10px;">
-              BITÁCORA DE EXPLORACIÓN COMUNITARIA - ${escapeHtml(p.name).toUpperCase()}
-            </th>
-          </tr>
-          <tr>
-            <td colspan="2"><strong>Edad:</strong> ${escapeHtml(p.age)} años</td>
-            <td colspan="2"><strong>Colonia:</strong> ${escapeHtml(p.colony)}</td>
-            <td colspan="3"><strong>Acompañamiento:</strong> ${p.isMinor === "si" ? "Menor con adulto" : "Mayor de edad"}</td>
-          </tr>
-          <tr>
-            <td colspan="7"><strong>Comentario Personal:</strong> ${escapeHtml(p.bio || "")}</td>
-          </tr>
-          <tr style="background:#7209b7; color:#ffffff; font-weight:bold;">
-            <th>Mundo / Nivel</th>
-            <th>Sub-nivel / Reto</th>
-            <th>Categoría</th>
-            <th>Lugar de Misión</th>
-            <th>Respuesta / Evidencia Escrita</th>
-            <th>Estado</th>
-            <th>Centro Comunitario Desbloqueado (Dirección y WhatsApp)</th>
-          </tr>
-      `;
+      const accompLabel = Number(p.age) <= 17
+        ? "Menor de 18 (Con adulto)"
+        : (p.needsAccompaniment === "si" ? "Con acompañamiento" : "Sin acompañamiento");
+
+      let rowsHtml = "";
+      let totalExported = 0;
 
       GAME_CONFIG.worlds.forEach((world) => {
         const worldDone = isWorldCompleted(world);
@@ -2049,9 +2860,13 @@
 
         world.levels.forEach((level) => {
           const saved = appState.progress[level.id] || {};
+          if (scope === "written" && !hasLevelUserContent(level, saved)) return;
+
+          totalExported++;
           const responseText = getFormattedResponseText(level, saved);
           const bgStatus = saved.completed ? "#dcfce7" : "#fef3c7";
-          tableHtml += `
+
+          rowsHtml += `
             <tr>
               <td>${escapeHtml(world.title)}</td>
               <td>${escapeHtml(level.title)}</td>
@@ -2067,18 +2882,59 @@
         });
       });
 
-      const grandVenueSummary = allCompleted
-        ? `DESBLOQUEADO: ${gv.placeName} | Dir: ${gv.address} | WhatsApp: ${gv.whatsappDisplay} | Premio: ${gv.prizeTitle}`
-        : "BLOQUEADO: Requiere completar el 100% de todos los retos de todos los niveles.";
+      if (scope === "written" && totalExported === 0) {
+        alert("📑 Aún no has escrito o registrado respuestas para descargar en modo 'Solo lo escrito'.");
+        return;
+      }
 
-      tableHtml += `
-        <tr style="background:#fef3c7; font-weight:bold;">
-          <td colspan="2">🏆 GRAN PREMIO FINAL (100% DEL JUEGO)</td>
-          <td colspan="5">${escapeHtml(grandVenueSummary)}</td>
-        </tr>
-      </table></body></html>`;
+      let tableHtml = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office"
+              xmlns:x="urn:schemas-microsoft-com:office:excel"
+              xmlns="http://www.w3.org/TR/REC-html40">
+        <head><meta charset="UTF-8"></head><body>
+        <table border="1" style="border-collapse: collapse; font-family: Arial, sans-serif;">
+          <tr>
+            <th colspan="7" style="background:#ff6b35; color:#ffffff; font-size:15px; padding:8px;">
+              PROYECTO COMUNITARIO (${scope === "written" ? "SOLO LO ESCRITO" : "BITÁCORA COMPLETA"}) - ${escapeHtml(p.name).toUpperCase()}
+            </th>
+          </tr>
+          <tr>
+            <td colspan="2"><strong>Edad:</strong> ${escapeHtml(p.age)} años</td>
+            <td colspan="2"><strong>Colonia:</strong> ${escapeHtml(p.colony)}</td>
+            <td colspan="3"><strong>Modalidad:</strong> ${escapeHtml(accompLabel)}</td>
+          </tr>
+          <tr>
+            <td colspan="7"><strong>Comentario Personal:</strong> ${escapeHtml(p.bio || "")}</td>
+          </tr>
+          <tr style="background:#7209b7; color:#ffffff; font-weight:bold;">
+            <th>Mundo / Nivel</th>
+            <th>Sub-nivel / Reto</th>
+            <th>Categoría</th>
+            <th>Lugar de Misión</th>
+            <th>Respuesta / Evidencia Escrita</th>
+            <th>Estado</th>
+            <th>Centro Comunitario Desbloqueado (Dirección y WhatsApp)</th>
+          </tr>
+          ${rowsHtml}
+      `;
 
-      downloadBlob(tableHtml, `Bitacora_Exploracion_${p.name.replace(/\s+/g, "_")}.xls`, "application/vnd.ms-excel");
+      if (scope === "all" || allCompleted) {
+        const grandVenueSummary = allCompleted
+          ? `DESBLOQUEADO: ${gv.placeName} | Dir: ${gv.address} | WhatsApp: ${gv.whatsappDisplay} | Premio: ${gv.prizeTitle}`
+          : "BLOQUEADO: Requiere completar el 100% de todos los retos de todos los niveles.";
+
+        tableHtml += `
+          <tr style="background:#fef3c7; font-weight:bold;">
+            <td colspan="2">🏆 GRAN PREMIO FINAL (100% DEL JUEGO)</td>
+            <td colspan="5">${escapeHtml(grandVenueSummary)}</td>
+          </tr>
+        `;
+      }
+
+      tableHtml += `</table></body></html>`;
+
+      const suffix = scope === "written" ? "SoloEscrito" : "Completo";
+      downloadBlob(tableHtml, `Bitacora_${suffix}_${p.name.replace(/\s+/g, "_")}.xls`, "application/vnd.ms-excel");
     }
 
     function downloadBlob(content, filename, mimeType) {
